@@ -1,0 +1,27 @@
+<view class="page">
+  <van-toast id="van-toast" />
+  <text class="title">加入家庭</text>
+  <text wx:if="{{token}}" class="hint">邀请码：{{token}}</text>
+  <text class="placeholder">{{statusText}}</text>
+  <view wx:if="{{canApply}}" class="relation-field" bindtap="openRelationPicker">
+    <text>我的身份</text>
+    <text>{{relationLabel}}</text>
+  </view>
+  <text wx:if="{{canApply && invite && invite.profileRequired}}" class="hint">可先提交申请，之后在我的页完善头像昵称。</text>
+  <view wx:if="{{canApply}}" class="legal-consent-row" bindtap="toggleLegalConsent">
+    <view class="legal-checkbox {{legalConsentAccepted ? 'checked' : ''}}">{{legalConsentAccepted ? '✓' : ''}}</view>
+    <view class="legal-consent-text">
+      您已阅读并同意<text class="legal-link" catchtap="openUserAgreement">《用户协议》</text>和<text class="legal-link" catchtap="openPrivacyPolicy">《隐私政策》</text>
+    </view>
+  </view>
+  <van-button wx:if="{{canApply}}" round type="primary" custom-class="apply-button" disabled="{{!legalConsentAccepted}}" bindtap="applyJoin">申请加入</van-button>
+
+  <van-popup show="{{relationPickerVisible}}" position="bottom" round bind:close="closeRelationPicker">
+    <van-picker
+      show-toolbar
+      columns="{{relationColumns}}"
+      bind:confirm="onRelationConfirm"
+      bind:cancel="closeRelationPicker"
+    />
+  </van-popup>
+</view>

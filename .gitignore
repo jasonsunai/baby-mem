@@ -1,0 +1,30 @@
+.DS_Store
+
+# WeChat DevTools local/private config
+project.private.config.json
+.env
+.env.*
+!.env.example
+
+# Internal deployment and session archives
+/cloud-function-backups/
+/docs/codex-session-review*.html
+
+# Raw reference files downloaded for data regeneration
+/docs/who2006/*.xlsx
+/docs/nhc2025/*.pdf
+/docs/preterm_infant_growth_fenton2025/*.pdf
+/docs/preterm_infant_growth_fenton2025/qibaoji_fenton2025_v1/*.json
+/docs/疫苗接种计划.json
+
+# Build output
+node_modules/
+miniprogram_npm/
+dist/
+
+# Local isolated feature worktrees
+.worktrees/
+
+# Python bytecode
+__pycache__/
+*.pyc

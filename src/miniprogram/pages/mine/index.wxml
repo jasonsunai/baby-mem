@@ -1,0 +1,184 @@
+<view class="page">
+  <van-toast id="van-toast" />
+  <van-dialog id="van-dialog" />
+  <view wx:if="{{wechatPrivacyVisible}}" class="wechat-privacy-mask">
+    <view class="wechat-privacy-dialog">
+      <text class="wechat-privacy-title">微信头像昵称授权</text>
+      <text class="wechat-privacy-content">为了使用微信提供的头像和昵称填写能力，需要你先同意<text class="wechat-privacy-link" catchtap="openPrivacyPolicy">《隐私政策》</text>。</text>
+      <view class="wechat-privacy-actions">
+        <button class="wechat-privacy-button is-cancel" bindtap="rejectWechatPrivacyAuthorization">暂不使用</button>
+        <button id="profile-privacy-agree" class="wechat-privacy-button is-agree" open-type="agreePrivacyAuthorization" bindagreeprivacyauthorization="agreeWechatPrivacyAuthorization">同意并继续</button>
+      </view>
+    </view>
+  </view>
+  <view class="mine-header">
+    <text class="title">我的</text>
+  </view>
+  <view class="legacy-test-hooks">当前宝宝</view>
+
+  <view class="section soft-card mine-card profile-card">
+    <view wx:if="{{authLoadFailed}}" class="profile-load-error">
+      <text class="profile-load-error-text">用户资料加载失败，请重试</text>
+      <view class="profile-load-retry" bindtap="retryAuthBootstrap">重试</view>
+    </view>
+    <view wx:if="{{profileLoaded}}" class="profile-summary-row">
+      <image wx:if="{{profileAvatarUrl}}" class="profile-avatar" src="{{profileAvatarUrl}}" mode="aspectFill" binderror="onProfileAvatarError" />
+      <view wx:else class="profile-avatar profile-avatar-fallback">{{profileAvatarText}}</view>
+      <view class="profile-summary-main">
+        <text class="profile-display-name">{{profileDisplayName}}</text>
+        <view class="profile-tags">
+          <text class="member-tag identity-chip">{{currentRole === 'admin' ? '管理员' : '成员'}}</text>
+          <text class="member-tag status-chip">微信用户</text>
+        </view>
+        <text wx:if="{{profileNeedsSetup}}" class="profile-hint">完善微信头像昵称，家人更容易识别你</text>
+      </view>
+      <view class="profile-edit-button" bindtap="openProfileEditor">{{profileNeedsSetup ? '完善' : '编辑'}}</view>
+    </view>
+
+    <form wx:if="{{profileEditing}}" class="profile-editor" bindsubmit="saveProfile">
+      <view class="profile-editor-row">
+        <button class="profile-avatar-button" open-type="chooseAvatar" bindchooseavatar="onChooseWechatAvatar" loading="{{profileAvatarUploading}}">
+          <image wx:if="{{profileAvatarUrl}}" class="profile-avatar" src="{{profileAvatarUrl}}" mode="aspectFill" binderror="onProfileAvatarError" />
+          <view wx:else class="profile-avatar profile-avatar-fallback">{{profileAvatarText}}</view>
+        </button>
+        <input class="profile-name-input" name="nickname" type="nickname" value="{{profileNickname}}" bindinput="onProfileNicknameInput" placeholder="从键盘上方选择微信昵称" />
+      </view>
+      <view class="profile-editor-actions">
+        <button class="profile-cancel-button" disabled="{{profileSaving || profileAvatarUploading}}" bindtap="closeProfileEditor">取消</button>
+        <button class="profile-save-button" form-type="submit" loading="{{profileSaving}}" disabled="{{profileSaving || profileAvatarUploading}}">保存</button>
+      </view>
+    </form>
+  </view>
+
+  <view class="section soft-card mine-card baby-summary-card">
+    <view class="section-header">
+      <text class="section-title">宝宝</text>
+    </view>
+    <view wx:if="{{loading && !currentBaby}}" class="placeholder baby-empty">
+      <text>加载中</text>
+    </view>
+    <view wx:elif="{{!currentBaby}}" class="placeholder baby-empty">
+      <text>暂无宝宝资料</text>
+      <button class="profile-save-button create-baby-entry" bindtap="goCreateBaby">创建宝宝资料</button>
+    </view>
+    <view wx:else class="baby-row mine-list-row" bindtap="goBabyList">
+      <image wx:if="{{currentBaby.avatarUrl}}" class="baby-avatar" src="{{currentBaby.avatarUrl}}" mode="aspectFill" />
+      <view wx:else class="baby-avatar baby-avatar-fallback">{{currentBaby.avatarText}}</view>
+      <view class="baby-info">
+        <text class="baby-name">{{currentBaby.name}}</text>
+        <view class="baby-tags">
+          <text class="active-badge age-badge">{{currentBaby.monthAgeText}}</text>
+        </view>
+        <text class="gestational-age-summary">{{currentBaby.gestationalAgeText}}</text>
+      </view>
+      <text class="row-arrow">›</text>
+    </view>
+  </view>
+
+  <view class="section soft-card mine-card subpage-entry" bindtap="goMemberPage">
+    <text class="section-title">成员</text>
+    <text class="row-arrow">›</text>
+  </view>
+
+  <view class="section soft-card mine-card subpage-entry" bindtap="goVaccinePage">
+    <text class="section-title">疫苗</text>
+    <text class="row-arrow">›</text>
+  </view>
+
+  <view class="section soft-card mine-card subpage-entry" bindtap="goAboutPage">
+    <text class="section-title">关于</text>
+    <text class="row-arrow">›</text>
+  </view>
+
+  <view class="section soft-card mine-card">
+    <text class="section-title">联系</text>
+    <view class="contact-row">
+      <text class="contact-text">新手奶爸开发的小程序，使用问题及建议欢迎联系客服</text>
+      <button class="contact-service" open-type="contact">
+        <text class="contact-service-label">联系客服</text>
+      </button>
+    </view>
+  </view>
+
+  <view class="legacy-test-hooks">
+    宝宝列表 创建宝宝资料 当前宝宝
+    <button wx:if="{{babySpaces.length > 1}}" class="small" data-id="{{babySpaces[0].id}}" bindtap="setCurrentBaby">设为当前</button>
+    <button wx:for="{{babySpaces}}" wx:key="id" wx:if="{{item.canManage}}" class="danger" data-id="{{item.id}}" bindtap="deleteBaby">删除</button>
+  </view>
+
+  <floating-tabbar active="mine" />
+
+  <van-popup show="{{editBabyVisible}}" position="bottom" round closeable bind:close="closeEditBaby">
+    <view class="edit-baby-panel">
+      <text class="section-title">编辑宝宝资料</text>
+
+      <view class="avatar-field">
+        <image wx:if="{{editAvatarTempPath || editAvatarUrl}}" class="avatar-preview" src="{{editAvatarTempPath || editAvatarUrl}}" mode="aspectFill" />
+        <view wx:else class="avatar-placeholder">{{editAvatarText}}</view>
+        <van-button round size="small" loading="{{editAvatarUploading}}" bindtap="chooseEditAvatar">上传头像</van-button>
+      </view>
+
+      <view class="field">
+        <text class="label">宝宝昵称</text>
+        <input class="input" value="{{editBabyName}}" data-field="editBabyName" bindinput="onBabyEditInput" placeholder="例如 安安" />
+      </view>
+
+      <view class="field">
+        <text class="label">生日</text>
+        <view class="input picker-value {{editBirthday ? '' : 'placeholder-text'}}" bindtap="openEditBirthdayPicker">
+          {{editBirthday || '请选择宝宝生日'}}
+        </view>
+      </view>
+
+      <view class="field">
+        <text class="label">性别</text>
+        <view class="input picker-value" bindtap="openEditGenderPicker">{{editGenderLabel}}</view>
+      </view>
+
+      <view class="field">
+        <text class="label">出生胎龄</text>
+        <view class="gestational-type-options">
+          <view class="gestational-type-option {{editGestationalAgeType === 'term' ? 'active' : ''}}" data-type="term" bindtap="selectEditGestationalAgeType">足月</view>
+          <view class="gestational-type-option {{editGestationalAgeType === 'preterm' ? 'active' : ''}}" data-type="preterm" bindtap="selectEditGestationalAgeType">早产</view>
+        </view>
+        <view class="input picker-value" bindtap="openEditGestationalAgePicker">{{editGestationalAgeLabel}}</view>
+      </view>
+
+      <view class="member-actions">
+        <button class="small" bindtap="closeEditBaby">取消</button>
+        <button wx:if="{{editingBaby && editingBaby.canManage}}" class="danger" data-id="{{editingBaby.id}}" bindtap="deleteBaby">删除宝宝资料</button>
+        <button class="small" bindtap="saveBabyEdit">保存宝宝资料</button>
+      </view>
+    </view>
+  </van-popup>
+
+  <van-popup show="{{editBirthdayPickerVisible}}" position="bottom" round bind:close="closeEditBirthdayPicker">
+    <van-datetime-picker
+      type="date"
+      value="{{editBirthdayTimestamp}}"
+      max-date="{{maxBirthdayDate}}"
+      bind:confirm="onEditBirthdayConfirm"
+      bind:cancel="closeEditBirthdayPicker"
+    />
+  </van-popup>
+
+  <van-popup show="{{editGenderPickerVisible}}" position="bottom" round bind:close="closeEditGenderPicker">
+    <van-picker
+      show-toolbar
+      columns="{{genderColumns}}"
+      bind:confirm="onEditGenderConfirm"
+      bind:cancel="closeEditGenderPicker"
+    />
+  </van-popup>
+
+  <van-popup show="{{editGestationalAgePickerVisible}}" position="bottom" round bind:close="closeEditGestationalAgePicker">
+    <van-picker
+      id="mine-edit-gestational-age-picker"
+      show-toolbar
+      columns="{{editGestationalAgeColumns}}"
+      bind:confirm="onEditGestationalAgeConfirm"
+      bind:cancel="closeEditGestationalAgePicker"
+    />
+  </van-popup>
+
+</view>

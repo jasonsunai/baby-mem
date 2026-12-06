@@ -1,0 +1,109 @@
+{
+  "users": [
+    {
+      "name": "openid_unique",
+      "unique": true,
+      "fields": ["openid"]
+    }
+  ],
+  "babySpaces": [
+    {
+      "name": "createdBy_deletedAt",
+      "unique": false,
+      "fields": ["createdBy", "deletedAt"]
+    }
+  ],
+  "members": [
+    {
+      "name": "babySpaceId_userId_unique",
+      "unique": true,
+      "fields": ["babySpaceId", "userId"]
+    },
+    {
+      "name": "userId_status",
+      "unique": false,
+      "fields": ["userId", "status"]
+    },
+    {
+      "name": "babySpaceId_status",
+      "unique": false,
+      "fields": ["babySpaceId", "status"]
+    }
+  ],
+  "records": [
+    {
+      "name": "babySpaceId_startTime",
+      "unique": false,
+      "fields": ["babySpaceId", "startTime"]
+    },
+    {
+      "name": "babySpaceId_type_startTime",
+      "unique": false,
+      "fields": ["babySpaceId", "type", "startTime"]
+    },
+    {
+      "name": "babySpaceId_deletedAt_startTime",
+      "unique": false,
+      "fields": ["babySpaceId", "deletedAt", "startTime"]
+    },
+    {
+      "name": "babySpaceId_type_deletedAt_startTime",
+      "unique": false,
+      "fields": ["babySpaceId", "type", "deletedAt", "startTime"]
+    },
+    {
+      "name": "babySpaceId_type_deletedAt_endTime",
+      "unique": false,
+      "fields": ["babySpaceId", "type", "deletedAt", "endTime"]
+    },
+    {
+      "name": "babySpaceId_type_deletedAt_endTime_startTime",
+      "unique": false,
+      "fields": ["babySpaceId", "type", "deletedAt", "endTime", "startTime"]
+    },
+    {
+      "name": "babySpaceId_type_deletedAt_diaperType_startTime",
+      "unique": false,
+      "fields": ["babySpaceId", "type", "deletedAt", "diaperType", "startTime"]
+    },
+    {
+      "name": "babySpaceId_type_deletedAt_peeCount_startTime",
+      "unique": false,
+      "fields": ["babySpaceId", "type", "deletedAt", "peeCount", "startTime"]
+    },
+    {
+      "name": "babySpaceId_type_deletedAt_poopCount_startTime",
+      "unique": false,
+      "fields": ["babySpaceId", "type", "deletedAt", "poopCount", "startTime"]
+    },
+    {
+      "name": "babySpaceId_createdBy",
+      "unique": false,
+      "fields": ["babySpaceId", "createdBy"]
+    }
+  ],
+  "invites": [
+    {
+      "name": "tokenHash_unique",
+      "unique": true,
+      "fields": ["tokenHash"]
+    },
+    {
+      "name": "babySpaceId_status_expiresAt",
+      "unique": false,
+      "fields": ["babySpaceId", "status", "expiresAt"]
+    }
+  ],
+  "auditLogs": [
+    {
+      "name": "babySpaceId_createdAt",
+      "unique": false,
+      "fields": ["babySpaceId", "createdAt"]
+    },
+    {
+      "name": "actorUserId_createdAt",
+      "unique": false,
+      "fields": ["actorUserId", "createdAt"]
+    }
+  ]
+}

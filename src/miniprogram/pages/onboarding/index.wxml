@@ -1,0 +1,90 @@
+<view class="page">
+  <van-toast id="van-toast" />
+  <text class="title">创建宝宝空间</text>
+
+  <view class="form soft-card">
+    <view class="avatar-field">
+      <image wx:if="{{avatarTempPath}}" class="avatar-preview" src="{{avatarTempPath}}" mode="aspectFill" />
+      <view wx:else class="avatar-placeholder">{{avatarText}}</view>
+      <van-button round size="small" loading="{{avatarUploading}}" bindtap="chooseAvatar">上传头像</van-button>
+    </view>
+
+    <view class="field">
+      <text class="label">宝宝昵称</text>
+      <input class="input" value="{{babyName}}" data-field="babyName" bindinput="onInput" placeholder="例如 安安" />
+    </view>
+
+    <view class="field">
+      <text class="label">生日</text>
+      <view class="input picker-value {{birthday ? '' : 'placeholder-text'}}" bindtap="openBirthdayPicker">
+        {{birthday || '请选择宝宝生日'}}
+      </view>
+    </view>
+
+    <view class="field">
+      <text class="label">性别</text>
+      <view class="input picker-value" bindtap="openGenderPicker">{{genderLabel}}</view>
+    </view>
+
+    <view class="field">
+      <text class="label">出生胎龄</text>
+      <view class="gestational-type-options">
+        <view class="gestational-type-option {{gestationalAgeType === 'term' ? 'active' : ''}}" data-type="term" bindtap="selectGestationalAgeType">足月</view>
+        <view class="gestational-type-option {{gestationalAgeType === 'preterm' ? 'active' : ''}}" data-type="preterm" bindtap="selectGestationalAgeType">早产</view>
+      </view>
+      <view class="input picker-value" bindtap="openGestationalAgePicker">{{gestationalAgeLabel}}</view>
+    </view>
+
+    <view class="field">
+      <text class="label">创建人身份</text>
+      <view class="input picker-value" bindtap="openRelationPicker">{{creatorRelationLabel}}</view>
+    </view>
+
+    <view class="legal-consent-row" bindtap="toggleLegalConsent">
+      <view class="legal-checkbox {{legalConsentAccepted ? 'checked' : ''}}">{{legalConsentAccepted ? '✓' : ''}}</view>
+      <view class="legal-consent-text">
+        您已阅读并同意<text class="legal-link" catchtap="openUserAgreement">《用户协议》</text>和<text class="legal-link" catchtap="openPrivacyPolicy">《隐私政策》</text>
+      </view>
+    </view>
+
+    <van-button round block type="primary" loading="{{submitting}}" disabled="{{!legalConsentAccepted || submitting}}" bindtap="onSubmit">创建宝宝空间</van-button>
+  </view>
+
+  <van-popup show="{{birthdayPickerVisible}}" position="bottom" round bind:close="closeBirthdayPicker">
+    <van-datetime-picker
+      type="date"
+      value="{{birthdayTimestamp}}"
+      max-date="{{maxBirthdayDate}}"
+      bind:confirm="onBirthdayConfirm"
+      bind:cancel="closeBirthdayPicker"
+    />
+  </van-popup>
+
+  <van-popup show="{{genderPickerVisible}}" position="bottom" round bind:close="closeGenderPicker">
+    <van-picker
+      id="gestational-age-picker"
+      show-toolbar
+      columns="{{genderColumns}}"
+      bind:confirm="onGenderConfirm"
+      bind:cancel="closeGenderPicker"
+    />
+  </van-popup>
+
+  <van-popup show="{{gestationalAgePickerVisible}}" position="bottom" round bind:close="closeGestationalAgePicker">
+    <van-picker
+      show-toolbar
+      columns="{{gestationalAgeColumns}}"
+      bind:confirm="onGestationalAgeConfirm"
+      bind:cancel="closeGestationalAgePicker"
+    />
+  </van-popup>
+
+  <van-popup show="{{relationPickerVisible}}" position="bottom" round bind:close="closeRelationPicker">
+    <van-picker
+      show-toolbar
+      columns="{{relationColumns}}"
+      bind:confirm="onRelationConfirm"
+      bind:cancel="closeRelationPicker"
+    />
+  </van-popup>
+</view>

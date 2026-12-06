@@ -1,0 +1,8 @@
+.legacy-redirect {
+  display: flex;
+  min-height: 60vh;
+  align-items: center;
+  justify-content: center;
+  color: #7b8794;
+  font-size: 26rpx;
+}

@@ -1,0 +1,10 @@
+{
+  "navigationBarTitleText": "图表",
+  "usingComponents": {
+    "feeding-chart": "../../components/feeding-chart/index",
+    "growth-chart": "../../components/growth-chart/index",
+    "range-dot-chart": "../../components/range-dot-chart/index",
+    "floating-tabbar": "../../components/floating-tabbar/index",
+    "van-popup": "@vant/weapp/popup/index"
+  }
+}

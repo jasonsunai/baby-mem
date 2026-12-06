@@ -1,0 +1,30 @@
+﻿<view class="page legal-page">
+  <text class="title">{{documentTitle}}</text>
+  <view class="legal-card soft-card">
+    <block wx:for="{{blocks}}" wx:for-item="block" wx:for-index="bi">
+      <view class="md-h1" wx:if="{{block.type === 'h1'}}">
+        <text wx:for="{{block.runs}}" wx:for-item="run" class="{{run.type === 'code' ? 'md-code' : ''}}">{{run.value}}</text>
+      </view>
+      <view class="md-h2" wx:elif="{{block.type === 'h2'}}">
+        <text wx:for="{{block.runs}}" wx:for-item="run" class="{{run.type === 'code' ? 'md-code' : ''}}">{{run.value}}</text>
+      </view>
+      <view class="md-h3" wx:elif="{{block.type === 'h3'}}">
+        <text wx:for="{{block.runs}}" wx:for-item="run" class="{{run.type === 'code' ? 'md-code' : ''}}">{{run.value}}</text>
+      </view>
+      <view class="md-p" wx:elif="{{block.type === 'p'}}">
+        <text wx:for="{{block.runs}}" wx:for-item="run" class="{{run.type === 'code' ? 'md-code' : ''}}">{{run.value}}</text>
+      </view>
+      <view class="md-blockquote" wx:elif="{{block.type === 'blockquote'}}">
+        <text wx:for="{{block.runs}}" wx:for-item="run" class="{{run.type === 'code' ? 'md-code' : ''}}">{{run.value}}</text>
+      </view>
+      <view class="md-ul" wx:elif="{{block.type === 'ul'}}">
+        <view class="md-li" wx:for="{{block.items}}" wx:for-item="li" wx:for-index="liIdx">
+          <text class="md-li-dot">·</text>
+          <view class="md-li-text">
+            <text wx:for="{{li}}" wx:for-item="run" class="{{run.type === 'code' ? 'md-code' : ''}}">{{run.value}}</text>
+          </view>
+        </view>
+      </view>
+    </block>
+  </view>
+</view>

@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "疫苗接种",
+  "usingComponents": {
+    "van-dialog": "@vant/weapp/dialog/index",
+    "van-popup": "@vant/weapp/popup/index",
+    "van-toast": "@vant/weapp/toast/index"
+  }
+}

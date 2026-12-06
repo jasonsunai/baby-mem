@@ -1,0 +1,246 @@
+<view class="charts-page">
+  <view wx:if="{{noBaby}}" class="state-panel">
+    <text class="state-title">{{noBabyMessage}}</text>
+    <button class="retry-button" bindtap="retryBaby">重新加载</button>
+  </view>
+
+  <view wx:elif="{{babyResolveState === 'resolving' && !growthLoaded}}" class="state-panel">
+    <view class="loading-dot"></view><text class="state-title">正在确认宝宝信息</text>
+  </view>
+
+  <view wx:elif="{{babyResolveState === 'error' && !growthLoaded}}" class="state-panel">
+    <text class="state-title">{{growthError || '宝宝信息加载失败，请重试'}}</text>
+    <button class="retry-button" bindtap="retryBaby">重新加载</button>
+  </view>
+
+  <view wx:else class="charts-content">
+    <view wx:if="{{resolvingBaby}}" class="inline-state baby-resolving-state"><view class="loading-dot"></view><text>正在确认宝宝信息，已有内容会继续显示</text></view>
+    <view class="primary-tabs" role="tablist" aria-label="图表子页面">
+      <view class="seg-button {{activeView === 'growth' ? 'is-selected' : ''}}" role="tab" aria-selected="{{activeView === 'growth'}}" data-view="growth" bindtap="onViewChange">成长</view>
+      <view class="seg-button {{activeView === 'feeding' ? 'is-selected' : ''}}" role="tab" aria-selected="{{activeView === 'feeding'}}" data-view="feeding" bindtap="onViewChange">喂养</view>
+    </view>
+
+    <view wx:if="{{activeView === 'growth'}}" class="view-panel">
+      <view class="metric-tabs" role="tablist" aria-label="成长指标">
+        <view class="metric-button {{activeMetric === 'weight' ? 'is-selected' : ''}}" role="tab" aria-selected="{{activeMetric === 'weight'}}" data-metric="weight" bindtap="onMetricChange">体重</view>
+        <view class="metric-button {{activeMetric === 'height' ? 'is-selected' : ''}}" role="tab" aria-selected="{{activeMetric === 'height'}}" data-metric="height" bindtap="onMetricChange">身高</view>
+        <view class="metric-button {{activeMetric === 'head' ? 'is-selected' : ''}}" role="tab" aria-selected="{{activeMetric === 'head'}}" data-metric="head" bindtap="onMetricChange">头围</view>
+        <view class="metric-button {{activeMetric === 'bmi' ? 'is-selected' : ''}}" role="tab" aria-selected="{{activeMetric === 'bmi'}}" data-metric="bmi" bindtap="onMetricChange">BMI</view>
+      </view>
+
+      <view wx:if="{{babyResolveState === 'ready' && growthLoading}}" class="inline-state">正在加载成长数据</view>
+      <view wx:elif="{{growthError}}" class="inline-state error-state">
+        <text>{{growthError}}</text>
+        <button class="retry-button small" bindtap="retryGrowth">重新加载</button>
+      </view>
+      <block wx:else>
+        <view class="summary-card" aria-live="polite">
+          <view class="summary-main">
+            <view class="summary-meta">
+              <text class="summary-label">最近{{growthMetricLabel}}{{growthDateText ? ' · ' + growthDateText : ''}}</text>
+              <text class="summary-delta">{{growthDeltaText}}</text>
+            </view>
+            <view class="summary-value"><text>{{growthValueText}}</text><text class="summary-unit">{{growthMetricUnit}}</text></view>
+          </view>
+          <view class="percentile-card">
+            <text>百分位</text>
+            <text class="percentile-value">{{growthPercentileText}}</text>
+          </view>
+        </view>
+
+        <view class="chart-card">
+          <view class="chart-head">
+            <text class="chart-subtitle">{{growthSubtitle}}</text>
+            <picker
+              class="source-picker"
+              mode="selector"
+              range="{{growthStandardOptions}}"
+              range-key="label"
+              value="{{growthStandardIndex}}"
+              bindchange="onGrowthStandardChange"
+              aria-label="选择成长参考标准"
+            >
+              <view class="source-tag source-select">
+                <text>{{growthSourceLabel}}</text>
+                <text class="source-chevron">⌄</text>
+              </view>
+            </picker>
+          </view>
+          <text wx:if="{{genderHint}}" class="chart-hint">{{genderHint}}</text>
+          <view class="chart-wrap">
+            <growth-chart
+              points="{{growthPoints}}"
+              standards="{{growthStandards}}"
+              max-month="{{growthMaxMonth}}"
+              x-mode="{{growthXMode}}"
+              max-days="{{growthMaxDays}}"
+              x-ticks="{{growthXTicks}}"
+              boundaries="{{growthBoundaries}}"
+              unit="{{growthMetricUnit}}"
+              aria-label="{{growthAriaLabel}}"
+            />
+            <text wx:if="{{growthEmptyText}}" class="chart-empty">{{growthEmptyText}}</text>
+          </view>
+          <view class="chart-legend">
+            <block wx:if="{{showStandards && !isPretermGrowth}}">
+              <view class="legend-item sd3"><view class="legend-line dashed"></view><text>P0.1 / P99.9</text></view>
+              <view class="legend-item sd2"><view class="legend-line dashed"></view><text>P2.3 / P97.7</text></view>
+              <view class="legend-item sd1"><view class="legend-line dashed"></view><text>P15.9 / P84.1</text></view>
+              <view class="legend-item median"><view class="legend-line"></view><text>P50</text></view>
+            </block>
+            <block wx:if="{{isPretermGrowth}}" wx:for="{{growthLegendGroups}}" wx:key="source" wx:for-item="group">
+              <text class="legend-source-title">{{group.source}}</text>
+              <view wx:for="{{group.items}}" wx:key="label" wx:for-item="legend" class="legend-item">
+                <view class="legend-line {{legend.median ? '' : 'dashed'}}" style="color: {{legend.color}}"></view>
+                <text>{{legend.label}}</text>
+              </view>
+            </block>
+           <view class="legend-item baby-line"><view class="legend-dot"></view><text>{{babyLegendName}}</text></view>
+         </view>
+          <view class="growth-notes">
+            <text wx:for="{{growthNotes}}" wx:key="*this" class="growth-note">{{item}}</text>
+          </view>
+          <view wx:if="{{activeMetric !== 'bmi' && growthLoaded && growthPoints.length}}" class="record-list-entry" bindtap="openGrowthRecords">
+            <text class="record-list-label">查看记录</text>
+            <text class="record-list-arrow">›</text>
+          </view>
+          <text wx:if="{{activeMetric === 'bmi'}}" class="bmi-explanation">BMI（体质指数）用于描述体重与身高的相对关系。计算公式：体重（kg）÷ 身高（m）²。本页使用同一天记录的身高和体重计算；婴幼儿需结合年龄、性别和生长曲线理解，不直接套用成人标准。</text>
+        </view>
+      </block>
+    </view>
+
+    <view wx:if="{{activeView === 'feeding'}}" class="view-panel">
+      <view class="metric-tabs feeding-tabs" role="tablist" aria-label="喂养图表分类">
+        <view class="metric-button {{feedingTab === 'all' ? 'is-selected' : ''}}" role="tab" aria-selected="{{feedingTab === 'all'}}" data-tab="all" bindtap="onFeedingTabChange">全部</view>
+        <view class="metric-button {{feedingTab === 'sleep' ? 'is-selected' : ''}}" role="tab" aria-selected="{{feedingTab === 'sleep'}}" data-tab="sleep" bindtap="onFeedingTabChange">睡眠</view>
+        <view class="metric-button {{feedingTab === 'feed' ? 'is-selected' : ''}}" role="tab" aria-selected="{{feedingTab === 'feed'}}" data-tab="feed" bindtap="onFeedingTabChange">喂奶</view>
+        <view class="metric-button {{feedingTab === 'diaper' ? 'is-selected' : ''}}" role="tab" aria-selected="{{feedingTab === 'diaper'}}" data-tab="diaper" bindtap="onFeedingTabChange">尿片</view>
+      </view>
+      <view wx:if="{{feedingLoading}}" class="inline-state">正在加载最近 7 天数据</view>
+      <view wx:elif="{{feedingError}}" class="inline-state error-state">
+        <text>{{feedingError}}</text>
+        <button class="retry-button small" bindtap="retryFeeding">重新加载</button>
+      </view>
+      <block wx:else>
+        <view wx:if="{{feedingTab === 'all'}}" class="feeding-summary">
+          <view class="feeding-stat"><text>日均睡眠</text><view><text class="stat-value">{{feedingSummary.sleepHours}}</text><text>小时</text></view></view>
+          <view class="feeding-stat"><text>日均喂奶</text><view><text class="stat-value">{{feedingSummary.feedCount}}</text><text>次</text></view></view>
+          <view class="feeding-stat"><text>日均尿片</text><view><text class="stat-value">{{feedingSummary.diaperCount}}</text><text>次</text></view></view>
+        </view>
+
+        <view class="chart-card">
+          <view class="chart-head">
+            <view>
+              <text class="chart-title">最近 7 天时间分布</text>
+              <text class="chart-subtitle">每天 0–24 时 · {{feedingDateRange}}</text>
+            </view>
+            <text class="source-tag">UTC+8</text>
+          </view>
+          <view class="chart-wrap feeding-wrap">
+            <feeding-chart days="{{feedingDays}}" layers="{{chartLayers}}" sleep-axis="{{sleepAxis}}" milk-axis="{{milkAxis}}" aria-label="{{feedingAriaLabel}}" />
+            <text wx:if="{{feedingLoaded && !feedingTabHasRecords}}" class="chart-empty">{{feedingEmptyText}}</text>
+          </view>
+          <view class="chart-legend feeding-legend feeding-legend-{{feedingTab}}">
+            <view wx:if="{{feedingTab === 'all' || feedingTab === 'sleep'}}" class="legend-item sleep-color"><view class="legend-line"></view><text>睡眠时段(左轴)</text></view>
+            <view wx:if="{{feedingTab === 'all' || feedingTab === 'feed'}}" class="legend-item breast-color"><view class="legend-breast"></view><text>亲喂</text></view>
+            <view wx:if="{{feedingTab === 'all' || feedingTab === 'feed'}}" class="legend-item bottle-color"><view class="legend-dot solid"></view><text>瓶喂</text></view>
+            <view wx:if="{{feedingTab === 'feed'}}" class="legend-item curve-deep"><view class="legend-line"></view><text>日总亲喂×10h(左轴)</text></view>
+            <view wx:if="{{feedingTab === 'feed'}}" class="legend-item curve-light"><view class="legend-line"></view><text>日总瓶喂ml(右轴)</text></view>
+            <view wx:if="{{feedingTab === 'all' || feedingTab === 'diaper'}}" class="legend-item pee-color"><view class="pee-icon"></view><text>小便</text></view>
+            <view wx:if="{{feedingTab === 'all' || feedingTab === 'diaper'}}" class="legend-item poop-color"><view class="poop-icon"><view></view><view></view><view></view></view><text>大便</text></view>
+            <view wx:if="{{sleepOnly}}" class="legend-item sleep-total"><view class="legend-line"></view><text>每日总睡眠(右轴)</text></view>
+          </view>
+        </view>
+
+        <block wx:if="{{feedingTab === 'feed'}}">
+          <view class="chart-card secondary-chart-card">
+            <view class="chart-head">
+              <view>
+                <text class="chart-title">喂奶间隔</text>
+                <text class="chart-subtitle">全天按自然日 · 夜间整段归当天</text>
+              </view>
+              <text class="source-tag">单位：小时</text>
+            </view>
+            <view class="metric-tabs interval-modes" role="tablist" aria-label="喂奶间隔时段">
+              <view class="metric-button {{intervalMode === 'all' ? 'is-selected' : ''}}" role="tab" aria-selected="{{intervalMode === 'all'}}" data-mode="all" bindtap="onIntervalModeChange">全天</view>
+              <view class="metric-button {{intervalMode === 'day' ? 'is-selected' : ''}}" role="tab" aria-selected="{{intervalMode === 'day'}}" data-mode="day" bindtap="onIntervalModeChange">仅看白天</view>
+              <view class="metric-button {{intervalMode === 'night' ? 'is-selected' : ''}}" role="tab" aria-selected="{{intervalMode === 'night'}}" data-mode="night" bindtap="onIntervalModeChange">仅看晚上</view>
+            </view>
+            <view class="chart-wrap range-chart-wrap">
+              <range-dot-chart model="{{intervalChart}}" aria-label="{{intervalAriaLabel}}" />
+              <text wx:if="{{feedingLoaded && !feedingHasIntervals}}" class="chart-empty">{{intervalEmptyText}}</text>
+            </view>
+            <view class="chart-legend range-legend">
+              <text>工字：每日最大 / 最小</text>
+              <text>圆点折线：每日平均</text>
+            </view>
+            <view class="day-window-setting">
+              <view class="day-window-head">
+                <text class="day-window-title">白天时段</text>
+                <text class="day-window-value">用于间隔筛选</text>
+              </view>
+              <view class="day-window-pickers">
+                <picker mode="selector" range="{{hourOptions}}" value="{{dayWindowStartIndex}}" bindchange="onDayWindowStartChange" aria-label="设置白天开始时间">
+                  <view class="time-select">{{dayWindowStartText}}<text class="source-chevron">⌄</text></view>
+                </picker>
+                <text class="day-window-separator">至</text>
+                <picker mode="selector" range="{{hourOptions}}" value="{{dayWindowEndIndex}}" bindchange="onDayWindowEndChange" aria-label="设置白天结束时间">
+                  <view class="time-select">{{dayWindowEndText}}<text class="source-chevron">⌄</text></view>
+                </picker>
+              </view>
+              <text class="day-window-note">夜间 {{dayWindowEndText}} 至次日 {{dayWindowStartText}}，整段归属当天</text>
+            </view>
+          </view>
+
+          <view class="chart-card secondary-chart-card">
+            <view class="chart-head">
+              <view>
+                <text class="chart-title">奶量</text>
+                <text class="chart-subtitle">每顿亲喂时长与瓶喂奶量 · 每日统计</text>
+              </view>
+            </view>
+            <view class="chart-wrap range-chart-wrap">
+              <range-dot-chart model="{{milkChart}}" aria-label="{{milkAriaLabel}}" />
+              <text wx:if="{{feedingLoaded && !feedingHasMilk}}" class="chart-empty">{{milkEmptyText}}</text>
+            </view>
+            <view class="chart-legend range-legend milk-legend">
+              <view class="legend-item curve-deep"><view class="legend-line"></view><text>亲喂时长（左轴 · 分钟）</text></view>
+              <view class="legend-item curve-light"><view class="legend-line"></view><text>瓶喂奶量（右轴 · 毫升）</text></view>
+              <text>工字：每日最大 / 最小 · 圆点折线：每日平均</text>
+            </view>
+          </view>
+        </block>
+      </block>
+    </view>
+ </view>
+  <van-popup show="{{recordSheetVisible}}" position="bottom" round bind:close="closeGrowthRecords">
+    <view class="record-sheet">
+      <view class="sheet-handle"></view>
+      <view class="record-sheet-head">
+        <text class="record-sheet-title">{{recordSheetTitle}}</text>
+        <view class="record-sheet-close" bindtap="closeGrowthRecords">关闭</view>
+      </view>
+      <view wx:if="{{recordList.length === 0}}" class="record-sheet-empty">{{recordEmptyText}}</view>
+      <view wx:else class="record-sheet-list">
+       <view wx:for="{{recordList}}" wx:key="index" class="record {{item.typeClass}}">
+          <view class="record-clock">
+            <text class="record-clock-date">{{item.date}}</text>
+            <text class="record-clock-age">{{item.monthAge}}</text>
+          </view>
+          <view class="timeline-axis"><text class="timeline-dot"></text></view>
+          <view class="record-body">
+            <view class="record-main">
+              <view class="record-title-wrap">
+                <view class="record-icon care-icon {{item.typeClass}}"><view class="care-mark"></view></view>
+                <text class="record-title">{{item.title}}</text>
+              </view>
+            </view>
+            <text class="record-detail">记录：{{item.detail}}</text>
+            <text class="record-time">{{item.time}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </van-popup>
+  <floating-tabbar active="charts" />
+</view>

@@ -1,0 +1,83 @@
+<van-popup show="{{visible}}" position="bottom" round bind:close="close">
+  <view class="quick-sheet">
+    <view class="sheet-handle"></view>
+    <text class="section-title">添加记录</text>
+    <view class="quick-grid">
+      <view class="quick-section breast-card">
+        <view class="quick-head"><view class="quick-icon care-icon care-icon-breast quick-breast-icon"><view class="care-mark"></view></view><view class="quick-heading"><text class="quick-title">亲喂</text><text class="quick-subtitle">左右分别计时</text></view></view>
+        <view class="breast-timers">
+          <view class="breast-timer-item"><text wx:if="{{lastBreastSide === 'left'}}" class="breast-last-badge">上次</text><button class="breast-button left-side {{breastActiveSide === 'left' ? 'running' : ''}}" bindtap="startBreastLeft">左<text>{{breastLeftText}}</text></button></view>
+          <view class="breast-timer-item"><text wx:if="{{lastBreastSide === 'right'}}" class="breast-last-badge">上次</text><button class="breast-button right-side {{breastActiveSide === 'right' ? 'running' : ''}}" bindtap="startBreastRight">右<text>{{breastRightText}}</text></button></view>
+        </view>
+        <view class="legacy-test-hooks">左侧停止 · {{breastLeftSeconds}} 秒 左侧开始 · {{breastLeftSeconds}} 秒 右侧停止 · {{breastRightSeconds}} 秒 右侧开始 · {{breastRightSeconds}} 秒 左侧开始 · {{breastLeftText}} 右侧开始 · {{breastRightText}}</view>
+        <view class="quick-button primary block-action breast-save {{savingAction === 'breast' ? 'is-saving' : ''}}" catchtap="finishBreastFeed">结束并保存</view>
+      </view>
+
+      <view class="quick-section bottle-card">
+        <view class="quick-head"><view class="quick-icon care-icon care-icon-bottle"><view class="care-mark"></view></view><view class="quick-heading"><text class="quick-title">瓶喂</text><text class="quick-subtitle">记录喂奶量</text></view></view>
+        <view class="feed-type-toggle"><button class="quick-button {{bottleFeedType === 'formula' ? 'selected' : ''}}" data-type="formula" bindtap="setBottleFeedType">配方奶</button><button class="quick-button {{bottleFeedType === 'breastMilk' ? 'selected' : ''}}" data-type="breastMilk" bindtap="setBottleFeedType">瓶喂母乳</button></view>
+        <view class="amount-save-row"><view class="bottle-amount-field"><input class="amount bottle-amount-input" type="number" value="{{bottleAmountInput}}" bindinput="onBottleAmountInput" disabled="{{savingAction === 'bottle'}}" aria-label="奶量，毫升" /><text class="amount-unit">ml</text></view><view class="quick-button primary save-bottle {{savingAction === 'bottle' ? 'is-saving' : ''}}" catchtap="saveBottleFeed">保存</view></view>
+        <view class="legacy-test-hooks"><button data-amount="60" bindtap="setBottleAmount">60ml</button><button data-amount="90" bindtap="setBottleAmount">90ml</button><button data-amount="120" bindtap="setBottleAmount">120ml</button><button data-amount="150" bindtap="setBottleAmount">150ml</button></view>
+        <view class="bottle-slider-row"><button class="bottle-step" data-delta="-10" bindtap="stepBottleAmount">−</button><view class="slider-wrap"><van-slider value="{{bottleAmountMl}}" min="0" max="240" step="10" active-color="#4BA3E3" bind:drag="onBottleAmountChange" bind:change="onBottleAmountChange" /><view class="slider-scale"><text>0</text><text>60</text><text>120</text><text>180</text><text>240</text></view></view><button class="bottle-step" data-delta="10" bindtap="stepBottleAmount">＋</button></view>
+        <view class="legacy-test-hooks"><van-stepper value="{{bottleAmountMl}}" min="10" max="300" step="10" bind:change="onBottleAmountChange" /></view>
+      </view>
+
+      <view class="quick-section diaper-card">
+        <view class="quick-head"><view class="quick-icon care-icon care-icon-diaper"><view class="care-mark"></view></view><view class="quick-heading"><text class="quick-title">尿片</text><text class="quick-subtitle">记录尿便情况</text></view></view>
+        <view class="diaper-actions">
+          <button class="diaper-action pee-action" data-type="pee" bindtap="openDiaperDetail"><view class="action-icon care-icon care-icon-pee"><view class="care-mark"></view></view>小便</button>
+          <button class="diaper-action poop-action" data-type="poop" bindtap="openDiaperDetail"><view class="action-icon care-icon care-icon-poop"><view class="care-mark"></view></view>大便</button>
+          <button class="diaper-action both-action" data-type="both" bindtap="openDiaperDetail"><view class="action-icon dual-icon"><view class="care-icon care-icon-pee"><view class="care-mark"></view></view><view class="care-icon care-icon-poop"><view class="care-mark"></view></view></view>尿便</button>
+        </view>
+        <view class="legacy-test-hooks"><button data-type="pee" bindtap="openDiaperDetail">尿尿</button><button data-type="poop" bindtap="openDiaperDetail">便便</button><button data-type="both" bindtap="openDiaperDetail">尿便</button></view>
+      </view>
+
+      <view class="quick-section sleep-card {{sleepActive ? 'running-card' : ''}}">
+        <view class="quick-head"><view class="quick-icon care-icon care-icon-sleep quick-sleep-icon"><view class="care-mark"></view></view><view class="quick-heading"><text class="quick-title">睡眠</text><text class="quick-subtitle">{{sleepStartText ? sleepStartText + ' 开始' : '记录睡眠时段'}}</text></view></view>
+        <view wx:if="{{!sleepActive}}" class="sleep-button {{savingAction === 'sleep' ? 'is-saving' : ''}}" catchtap="startSleep">开始睡眠</view><view wx:else class="sleep-button running {{savingAction === 'sleep' ? 'is-saving' : ''}}" catchtap="finishSleep">结束睡觉 · {{sleepElapsedText}}</view>
+        <view class="legacy-test-hooks">结束睡眠 · {{sleepSeconds}} 秒</view>
+      </view>
+
+      <view class="quick-section other-card">
+        <view class="quick-head"><view class="quick-icon other-icon">✎</view><view class="quick-heading"><text class="quick-title">简记</text><text class="quick-subtitle">记录一件小事</text></view></view>
+        <input class="other-input" value="{{otherNote}}" maxlength="200" bindinput="onOtherNoteInput" placeholder="写下这次记录" />
+        <view class="other-photo-row">
+          <image wx:if="{{otherPhotoTempPath}}" class="other-photo-preview" src="{{otherPhotoTempPath}}" mode="aspectFill" data-url="{{otherPhotoTempPath}}" bindtap="previewPoopPhoto" />
+          <view wx:else class="other-photo-placeholder">照片</view>
+          <view class="other-photo-info">
+            <text wx:if="{{otherPhotoUploading && otherPhotoTempPath}}">上传中…</text>
+            <text wx:elif="{{otherPhotoFileId}}">已上传</text>
+            <text wx:elif="{{otherPhotoTempPath}}" class="other-photo-error">上传失败</text>
+            <text wx:else>可选一张</text>
+            <view wx:if="{{otherPhotoTempPath && !otherPhotoUploading}}" class="quick-button other-photo-remove {{savingAction ? 'is-saving' : ''}}" bindtap="removeOtherPhoto">移除</view>
+          </view>
+        </view>
+        <view class="other-actions">
+          <view class="quick-button {{otherPhotoUploading || savingAction ? 'is-saving' : ''}}" bindtap="chooseOtherPhoto">{{otherPhotoUploading ? '请稍候' : otherPhotoFileId ? '更换' : otherPhotoTempPath ? '重试上传' : '上传/拍照'}}</view>
+          <view class="quick-button other-save {{savingAction === 'other' || otherPhotoUploading ? 'is-saving' : ''}}" catchtap="saveOther">保存</view>
+        </view>
+      </view>
+      <view class="quick-section supplement-card growth-card"><view class="quick-head"><view class="quick-icon supplement-icon"><view class="supplement-mark"></view></view><view class="quick-heading"><text class="quick-title">补剂</text><text class="quick-subtitle">记录本次补剂</text></view></view><view class="supplement-options"><view class="quick-button supplement-option {{supplementType === 'ad' ? 'selected' : ''}}" data-value="ad" bindtap="setSupplementType">AD</view><view class="quick-button supplement-option {{supplementType === 'd3' ? 'selected' : ''}}" data-value="d3" bindtap="setSupplementType">D3</view><view class="quick-button supplement-option {{supplementType === 'probiotic' ? 'selected' : ''}}" data-value="probiotic" bindtap="setSupplementType">益生菌</view><view class="quick-button supplement-option {{supplementType === 'dha' ? 'selected' : ''}}" data-value="dha" bindtap="setSupplementType">DHA</view><view class="quick-button supplement-option {{supplementType === 'iron' ? 'selected' : ''}}" data-value="iron" bindtap="setSupplementType">铁剂</view><view class="quick-button supplement-option {{supplementType === 'calcium' ? 'selected' : ''}}" data-value="calcium" bindtap="setSupplementType">钙</view></view><view class="quick-button primary supplement-save {{savingAction === 'supplement' ? 'is-saving' : ''}}" catchtap="saveSupplement">保存</view></view>
+      <view class="quick-section weight-card growth-card"><view class="quick-head"><view class="quick-icon care-icon care-icon-weight"><view class="care-mark"></view></view><view class="quick-heading"><text class="quick-title">体重</text><text class="quick-subtitle">记录宝宝体重</text></view></view><view class="amount-save-row"><view class="growth-amount-field weight-amount-field"><input class="amount growth-input weight-input" value="{{weightKg}}" type="digit" bindinput="onWeightInput" /><text class="amount-unit">kg</text></view><view class="quick-button primary save-bottle {{savingAction === 'weight' ? 'is-saving' : ''}}" catchtap="saveWeight">保存</view></view></view>
+      <view class="quick-section height-card growth-card"><view class="quick-head"><view class="quick-icon care-icon care-icon-height"><view class="care-mark"></view></view><view class="quick-heading"><text class="quick-title">身高</text><text class="quick-subtitle">记录宝宝身高</text></view></view><view class="amount-save-row"><view class="growth-amount-field"><input class="amount growth-input" value="{{heightCm}}" type="digit" bindinput="onHeightInput" /><text class="amount-unit">cm</text></view><view class="quick-button primary save-bottle {{savingAction === 'height' ? 'is-saving' : ''}}" catchtap="saveHeight">保存</view></view></view>
+      <view class="quick-section head-circumference-card growth-card"><view class="quick-head"><view class="quick-icon care-icon care-icon-head-circumference"><view class="care-mark"></view></view><view class="quick-heading"><text class="quick-title">头围</text><text class="quick-subtitle">记录宝宝头围</text></view></view><view class="amount-save-row"><view class="growth-amount-field"><input class="amount growth-input" value="{{headCircumferenceCm}}" type="digit" bindinput="onHeadCircumferenceInput" /><text class="amount-unit">cm</text></view><view class="quick-button primary save-bottle {{savingAction === 'headCircumference' ? 'is-saving' : ''}}" catchtap="saveHeadCircumference">保存</view></view></view>
+      <view class="quick-section vaccine-card"><view class="quick-head"><view class="quick-icon vaccine-icon">＋</view><view class="quick-heading"><text class="quick-title">疫苗</text><text class="quick-subtitle">查看接种计划</text></view></view><view class="quick-button vaccine-go" bindtap="goVaccine">疫苗接种</view></view>
+    </view>
+  </view>
+</van-popup>
+
+<van-popup show="{{diaperDetailVisible}}" position="bottom" round bind:close="closeDiaperDetail">
+  <view class="detail-panel">
+    <text class="section-title">尿片详情</text>
+    <view class="detail-field"><text class="detail-label">类型</text><view class="diaper-option-buttons three-options"><button class="quick-button {{diaperType === 'pee' ? 'selected' : ''}}" data-type="pee" bindtap="setDiaperType">尿尿</button><button class="quick-button {{diaperType === 'poop' ? 'selected' : ''}}" data-type="poop" bindtap="setDiaperType">便便</button><button class="quick-button {{diaperType === 'both' ? 'selected' : ''}}" data-type="both" bindtap="setDiaperType">尿便</button></view></view>
+    <view class="detail-field"><text class="detail-label">时间</text><view class="diaper-time-trigger" bindtap="openDiaperTimePicker"><view class="diaper-time-part year-part"><text class="diaper-time-value">{{diaperTimeText.year}}</text><text class="diaper-time-unit">年</text></view><view class="diaper-time-part"><text class="diaper-time-value">{{diaperTimeText.month}}</text><text class="diaper-time-unit">月</text></view><view class="diaper-time-part"><text class="diaper-time-value">{{diaperTimeText.day}}</text><text class="diaper-time-unit">日</text></view><view class="diaper-time-part"><text class="diaper-time-value">{{diaperTimeText.hour}}</text><text class="diaper-time-unit">时</text></view><view class="diaper-time-part"><text class="diaper-time-value">{{diaperTimeText.minute}}</text><text class="diaper-time-unit">分</text></view></view></view>
+    <view wx:if="{{diaperType === 'pee' || diaperType === 'both'}}" class="detail-field"><text class="detail-label">{{diaperType === 'both' ? '小便颜色' : '颜色'}}</text><view class="diaper-option-buttons four-options"><button wx:for="{{peeColorOptions}}" wx:key="*this" class="quick-button {{peeColor === item ? 'selected' : ''}}" data-value="{{item}}" bindtap="setPeeColor">{{item}}</button></view></view>
+    <view wx:if="{{diaperType === 'poop' || diaperType === 'both'}}" class="detail-field"><text class="detail-label">{{diaperType === 'both' ? '大便颜色' : '颜色'}}</text><view class="diaper-option-buttons four-options"><button wx:for="{{poopColorOptions}}" wx:key="*this" class="quick-button {{poopColor === item ? 'selected' : ''}}" data-value="{{item}}" bindtap="setPoopColor">{{item}}</button></view></view>
+    <view wx:if="{{diaperType === 'poop' || diaperType === 'both'}}" class="detail-field"><text class="detail-label">性状</text><view class="diaper-option-buttons four-options"><button wx:for="{{poopTextureOptions}}" wx:key="*this" class="quick-button {{poopTexture === item ? 'selected' : ''}}" data-value="{{item}}" bindtap="setPoopTexture">{{item}}</button></view></view>
+    <view wx:if="{{diaperType === 'poop' || diaperType === 'both'}}" class="detail-field"><text class="detail-label">大便照片</text><view class="poop-photo-row"><image wx:if="{{poopPhotoTempPath}}" class="poop-photo-preview" src="{{poopPhotoTempPath}}" mode="aspectFill" data-url="{{poopPhotoTempPath}}" bindtap="previewPoopPhoto" /><view wx:else class="poop-photo-placeholder">照片</view><van-button round size="small" loading="{{poopPhotoUploading}}" bindtap="choosePoopPhoto">上传/拍照</van-button><van-button wx:if="{{poopPhotoFileId || poopPhotoTempPath}}" round size="small" bindtap="removePoopPhoto">删除</van-button></view></view>
+    <view class="detail-field"><text class="detail-label">备注</text><input class="detail-input" value="{{diaperNote}}" bindinput="onDiaperNoteInput" placeholder="可填写尿片备注" /></view>
+    <view class="quick-row detail-actions"><button class="quick-button" bindtap="closeDiaperDetail">取消</button><view class="quick-button primary {{savingAction === 'diaper' ? 'is-saving' : ''}}" catchtap="saveDiaper">保存尿片</view></view>
+  </view>
+</van-popup>
+
+<van-popup show="{{diaperTimePickerVisible}}" position="bottom" round bind:close="closeDiaperTimePicker"><van-datetime-picker type="datetime" value="{{diaperTimestamp}}" bind:confirm="onDiaperDateTimeConfirm" bind:cancel="onDiaperDateTimeCancel" /></van-popup>

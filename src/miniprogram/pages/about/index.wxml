@@ -1,0 +1,16 @@
+<view class="page">
+  <view class="mine-header">
+    <text class="title">关于</text>
+  </view>
+
+  <view class="section soft-card mine-card about-card">
+    <view class="about-row" bindtap="openUserAgreement">
+      <text class="about-text">用户协议</text>
+      <text class="row-arrow about-arrow">›</text>
+    </view>
+    <view class="about-row" bindtap="openPrivacyPolicy">
+      <text class="about-text">隐私政策</text>
+      <text class="row-arrow about-arrow">›</text>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,60 @@
+@import "../mine/index.wxss";
+
+.vaccine-page { padding-bottom: 70rpx; }
+.vaccine-header { display: flex; align-items: center; justify-content: space-between; gap: 16rpx; min-height: 86rpx; }
+.vaccine-title { display: block; color: #111827; font-size: 38rpx; font-weight: 800; line-height: 1.3; }
+.vaccine-subtitle { display: block; margin-top: 6rpx; color: #7b8794; font-size: 23rpx; }
+.add-entry { display: flex; min-width: 172rpx; height: 62rpx; box-sizing: border-box; align-items: center; justify-content: center; padding: 0 18rpx; border-radius: 20rpx; background: #4ba3e3; color: #fff; font-size: 23rpx; font-weight: 800; white-space: nowrap; }
+.add-entry.is-disabled { opacity: .45; }
+.retry-entry { margin-top: 12rpx; color: #2f8fe1; font-weight: 800; }
+.filter-bar { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8rpx; margin-top: 22rpx; }
+.filter-chip { display: flex; width: 100%; min-width: 0; height: 48rpx; box-sizing: border-box; align-items: center; justify-content: center; margin: 0; padding: 0 2rpx; border: 1rpx solid #dbeaf5; border-radius: 14rpx; background: #fff; color: #667085; font-size: 20rpx; font-weight: 700; line-height: 1; white-space: nowrap; }
+.filter-chip.is-selected { border-color: #4ba3e3; background: #eaf6ff; color: #2f8fe1; }
+.filter-empty { margin-top: 24rpx; padding: 38rpx 20rpx; border-radius: 24rpx; color: #7b8794; font-size: 23rpx; text-align: center; }
+.timeline { margin-top: 26rpx; margin-left: 15rpx; border-left: 2rpx solid #d9eaf7; }
+.timeline-group { position: relative; margin-bottom: 30rpx; padding-left: 30rpx; }
+.timeline-heading { display: flex; min-height: 47rpx; align-items: center; gap: 16rpx; flex-wrap: wrap; }
+.timeline-dot { position: absolute; top: 13rpx; left: -11rpx; width: 19rpx; height: 19rpx; border: 4rpx solid #eef8ff; border-radius: 50%; background: #4ba3e3; }
+.timeline-age { color: #111827; font-size: 29rpx; font-weight: 800; }
+.timeline-date { color: #7b8794; font-size: 22rpx; }
+.month-card { margin-top: 13rpx; overflow: hidden; border-radius: 25rpx; }
+.vaccine-row { display: grid; grid-template-columns: minmax(0, 1fr) 82rpx; align-items: stretch; gap: 8rpx; padding: 21rpx 15rpx 21rpx 22rpx; border-top: 1rpx solid #edf3f7; }
+.vaccine-row:first-child { border-top: 0; }
+.vaccine-content { min-width: 0; }
+.vaccine-name-line { display: flex; align-items: baseline; gap: 10rpx; flex-wrap: wrap; }
+.vaccine-name { color: #1f2933; font-size: 27rpx; font-weight: 800; line-height: 1.4; word-break: break-all; }
+.vaccine-dose { color: #52677b; font-size: 22rpx; white-space: nowrap; }
+.fee-chip { display: inline-flex; align-items: center; min-height: 35rpx; padding: 0 11rpx; border-radius: 11rpx; background: #eaf6ff; color: #2f8fe1; font-size: 20rpx; font-weight: 800; }
+.fee-chip.is-paid { background: #fff4e7; color: #bf7a27; }
+.vaccine-price { color: #667085; font-size: 22rpx; }
+.vaccine-detail { display: block; margin-top: 11rpx; color: #667085; font-size: 22rpx; line-height: 1.4; overflow-wrap: break-word; }
+.vaccine-note { color: #8b97a3; }
+.vaccine-check-area { display: flex; min-height: 104rpx; flex-direction: column; align-items: center; justify-content: center; gap: 8rpx; }
+.vaccine-check { width: 46rpx; height: 46rpx; box-sizing: border-box; border: 3rpx solid #c9d8e4; border-radius: 50%; background: #fff; color: #fff; font-size: 31rpx; font-weight: 800; line-height: 39rpx; text-align: center; }
+.vaccine-check.is-checked { border-color: #4ba3e3; background: #4ba3e3; }
+.check-label { color: #7b8794; font-size: 20rpx; white-space: nowrap; }
+.timeline-footer { display: block; margin: 10rpx 12rpx 0 45rpx; color: #7b8794; font-size: 21rpx; line-height: 1.6; }
+.editor-panel { box-sizing: border-box; padding: 28rpx 30rpx calc(26rpx + env(safe-area-inset-bottom)); background: #fff; }
+.editor-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 20rpx; margin-bottom: 22rpx; }
+.editor-title { display: block; color: #111827; font-size: 32rpx; font-weight: 800; }
+.editor-caption { display: block; margin-top: 7rpx; color: #7b8794; font-size: 22rpx; }
+.editor-close { width: 46rpx; height: 46rpx; border-radius: 50%; background: #f3f7fa; color: #667085; font-size: 34rpx; line-height: 43rpx; text-align: center; }
+.editor-scroll { height: 57vh; }
+.editor-field { margin-bottom: 24rpx; }
+.editor-label { display: block; margin-bottom: 10rpx; color: #3e4c59; font-size: 23rpx; font-weight: 800; }
+.editor-input, .editor-textarea { width: 100%; min-height: 72rpx; box-sizing: border-box; padding: 0 20rpx; border: 1rpx solid #dbeaf5; border-radius: 18rpx; background: #f8fcff; color: #1f2933; font-size: 26rpx; }
+.editor-picker { display: flex; align-items: center; justify-content: space-between; line-height: 72rpx; }
+.editor-age { display: block; margin-top: 10rpx; color: #7b8794; font-size: 21rpx; }
+.picker-arrow { color: #9aa6b2; font-size: 33rpx; }
+.editor-textarea { height: 132rpx; padding-top: 16rpx; line-height: 1.45; }
+.dose-input-row { display: flex; align-items: center; gap: 15rpx; }
+.dose-input { width: 130rpx; text-align: center; }
+.dose-divider, .dose-unit { color: #667085; font-size: 25rpx; }
+.editor-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14rpx; }
+.editor-option { display: flex; min-width: 0; height: 70rpx; box-sizing: border-box; align-items: center; justify-content: center; border: 1rpx solid #dbeaf5; border-radius: 18rpx; background: #f8fcff; color: #667085; font-size: 24rpx; font-weight: 700; }
+.editor-option.is-selected { border-color: #4ba3e3; background: #eaf6ff; color: #2f8fe1; }
+.editor-actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12rpx; margin-top: 20rpx; }
+.editor-action { display: flex; width: 100%; min-width: 0; height: 74rpx; box-sizing: border-box; align-items: center; justify-content: center; border-radius: 19rpx; font-size: 24rpx; font-weight: 800; white-space: nowrap; }
+.editor-action.is-delete { border: 1rpx solid #ffdadd; background: #fff7f7; color: #e2606a; }
+.editor-action.is-save { background: #4ba3e3; color: #fff; }
+.editor-action.is-cancel { border: 1rpx solid #dbeaf5; background: #fff; color: #667085; }

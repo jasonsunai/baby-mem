@@ -1,0 +1,197 @@
+<view class="page records-page">
+  <van-toast id="van-toast" />
+  <van-dialog id="van-dialog" />
+
+  <view wx:if="{{noBabySpace}}" class="placeholder access-placeholder">
+    <text>暂无可访问的宝宝空间</text>
+    <button class="primary-link" bindtap="goMine">去创建或加入</button>
+  </view>
+
+  <block wx:else>
+    <view wx:if="{{homeLoading}}" class="placeholder">宝宝资料加载中</view>
+    <view wx:elif="{{homeLoadFailed}}" class="placeholder retry" bindtap="retryHome">宝宝资料加载失败，点击重试</view>
+    <view wx:elif="{{home}}" class="home-section">
+      <view class="baby-profile">
+        <image wx:if="{{home.baby.avatarUrl}}" class="avatar" src="{{home.baby.avatarUrl}}" mode="aspectFill" />
+        <view wx:else class="avatar avatar-fallback">{{homeHeader.avatarText}}</view>
+        <view class="baby-title">
+          <text class="title">{{home.baby.name}}</text>
+          <view class="status-pills">
+            <text class="status-pill age-pill">{{homeHeader.monthAgeText}}</text>
+            <text wx:if="{{homeHeader.weightText}}" class="status-pill weight-pill">{{homeHeader.weightText}}</text>
+            <text wx:if="{{homeHeader.heightText}}" class="status-pill height-pill">{{homeHeader.heightText}}</text>
+            <text wx:if="{{homeHeader.headCircumferenceText}}" class="status-pill head-circumference-pill">{{homeHeader.headCircumferenceText}}</text>
+            <text class="status-pill awake-pill">{{homeHeader.statusText}}</text>
+            <text wx:if="{{homeHeader.pretermAgeText}}" class="status-pill preterm-age-pill">{{homeHeader.pretermAgeText}}</text>
+          </view>
+        </view>
+      </view>
+
+      <text class="section-title today-section-title">上次记录</text>
+      <view class="last-records">
+        <view class="state-row record-breastFeed" data-type="breastFeed" bindtap="editLastRecord">
+          <view class="state-icon care-icon care-icon-breast">
+            <view class="care-mark"></view>
+          </view>
+          <text class="state-label">{{lastRecords.breastFeed.label}}</text>
+          <block wx:if="{{home.currentState.lastBreastFeed}}">
+            <text class="state-time">{{lastRecords.breastFeed.timeText}}</text>
+            <text class="state-detail">{{lastRecords.breastFeed.detailText}}</text>
+          </block>
+          <text wx:else class="state-empty">{{lastRecords.breastFeed.emptyText}}</text>
+        </view>
+        <view class="state-row record-bottle" data-type="bottleFeed" bindtap="editLastRecord">
+          <view class="state-icon care-icon care-icon-bottle">
+            <view class="care-mark"></view>
+          </view>
+          <text class="state-label">{{lastRecords.bottleFeed.label}}</text>
+          <block wx:if="{{home.currentState.lastBottleFeed}}">
+            <text class="state-time">{{lastRecords.bottleFeed.timeText}}</text>
+            <text class="state-detail">{{lastRecords.bottleFeed.detailText}}</text>
+          </block>
+          <text wx:else class="state-empty">{{lastRecords.bottleFeed.emptyText}}</text>
+        </view>
+        <view class="state-row record-sleep" data-type="sleep" bindtap="editLastRecord">
+          <view class="state-icon care-icon care-icon-sleep">
+            <view class="care-mark"></view>
+          </view>
+          <text class="state-label">{{lastRecords.sleep.label}}</text>
+          <block wx:if="{{home.currentState.latestSleep || home.currentState.sleepingRecord || home.currentState.lastSleep}}">
+            <text class="state-time">{{lastRecords.sleep.timeText}}</text>
+            <text class="state-detail">{{lastRecords.sleep.detailText}}</text>
+          </block>
+          <text wx:else class="state-empty">{{lastRecords.sleep.emptyText}}</text>
+        </view>
+        <view class="state-row record-pee" data-type="pee" bindtap="editLastRecord">
+          <view class="state-icon care-icon care-icon-pee">
+            <view class="care-mark"></view>
+          </view>
+          <text class="state-label">{{lastRecords.pee.label}}</text>
+          <block wx:if="{{home.currentState.lastPee}}">
+            <text class="state-time">{{lastRecords.pee.timeText}}</text>
+            <text class="state-detail">{{lastRecords.pee.detailText}}</text>
+          </block>
+          <text wx:else class="state-empty">{{lastRecords.pee.emptyText}}</text>
+        </view>
+        <view class="state-row record-poop" data-type="poop" bindtap="editLastRecord">
+          <view class="state-icon care-icon care-icon-poop">
+            <view class="care-mark"></view>
+          </view>
+          <text class="state-label">{{lastRecords.poop.label}}</text>
+          <block wx:if="{{home.currentState.lastPoop}}">
+            <text class="state-time">{{lastRecords.poop.timeText}}</text>
+            <text class="state-detail">{{lastRecords.poop.detailText}}</text>
+            <image wx:if="{{home.currentState.lastPoop.poopPhotoUrl}}" class="diaper-photo-preview" src="{{home.currentState.lastPoop.poopPhotoUrl}}" mode="aspectFill" data-url="{{home.currentState.lastPoop.poopPhotoUrl}}" catchtap="previewPoopPhoto" />
+            <text wx:elif="{{home.currentState.lastPoop.poopPhotoFileId}}" class="state-detail">加载照片失败</text>
+          </block>
+          <text wx:else class="state-empty">{{lastRecords.poop.emptyText}}</text>
+        </view>
+      </view>
+    </view>
+
+    <text class="section-title all-records-title">全部记录</text>
+    <view class="record-filter-trigger-row">
+      <view class="record-filter-trigger {{recordFilters.length ? 'is-active' : ''}}" bindtap="openRecordFilter" aria-label="打开记录筛选">
+        <view class="record-filter-trigger-main"><view class="record-filter-glyph"><view></view><view></view><view></view></view><text class="record-filter-summary">{{recordFilterSummary}}</text></view>
+        <view class="record-filter-trigger-end"><text wx:if="{{recordFilters.length}}" class="record-filter-count">{{recordFilters.length}}</text><text class="record-filter-chevron">⌄</text></view>
+      </view>
+    </view>
+    <view wx:if="{{homeSyncState === 'failed'}}" class="sync-retry" bindtap="retryHomeSync">{{homeSyncError}}</view>
+    <view wx:if="{{recordsLoading}}" class="placeholder">记录加载中</view>
+    <view wx:elif="{{recordsLoadFailed}}" class="placeholder retry" bindtap="retryInitialRecords">记录加载失败，点击重试</view>
+    <block wx:else>
+      <view wx:for="{{dayGroups}}" wx:key="date" class="day-group">
+        <text class="day-title">{{item.title}}</text>
+        <view class="summary-card">
+          <view wx:for="{{item.summaryMetrics}}" wx:for-item="metric" wx:key="key" class="summary-metric {{metric.iconClass}}">
+            <view class="summary-icon care-icon {{metric.iconClass}}"><view class="care-mark"></view></view>
+            <text class="summary-label">{{metric.label}}</text><text class="summary-value">{{metric.valueText}}</text><text class="summary-sub">{{metric.subText}}</text>
+          </view>
+        </view>
+        <view wx:if="{{item.records.length === 0}}" class="day-empty">{{recordFilters.length ? '暂无符合筛选的记录' : '暂无记录'}}</view>
+        <view wx:else class="timeline">
+          <view wx:for="{{item.records}}" wx:for-item="record" wx:key="displayId" class="record {{record.typeClass}}">
+            <text class="record-clock">{{record.clockText}}</text>
+            <view class="timeline-axis"><text class="timeline-dot"></text></view>
+            <view class="record-body">
+              <view class="record-main">
+                <view class="record-title-wrap">
+                  <view class="record-icon care-icon {{record.typeClass}}"><view class="care-mark"></view></view>
+                  <text class="record-title">{{record.typeLabel || record.typeText}}</text>
+                </view>
+                <view class="record-actions-inline">
+                  <view class="record-action-button edit-record-action {{submittingRecord ? 'is-disabled' : ''}}" data-id="{{record.id}}" bindtap="editRecord">编辑</view>
+                  <view class="record-action-button delete-record-action {{submittingRecord ? 'is-disabled' : ''}}" data-id="{{record.id}}" bindtap="deleteRecord">删除</view>
+                </view>
+              </view>
+              <text wx:if="{{record.type !== 'other'}}" class="record-detail">详情：{{record.detailLabel || record.detailText}}</text>
+              <text class="record-time">{{record.timeText}}</text>
+              <image wx:if="{{record.poopPhotoUrl}}" class="record-photo-preview" src="{{record.poopPhotoUrl}}" mode="aspectFill" data-url="{{record.poopPhotoUrl}}" bindtap="previewPoopPhoto" />
+              <text wx:elif="{{record.poopPhotoFileId}}" class="record-detail">加载照片失败</text>
+              <text class="record-detail">记录人：{{record.creatorRelationLabel || record.creatorText}}</text>
+              <text wx:if="{{record.hasNote}}" class="record-note">备注：{{record.noteText}}</text>
+              <image wx:if="{{record.notePhotoUrl}}" class="record-photo-preview" src="{{record.notePhotoUrl}}" mode="aspectFill" data-url="{{record.notePhotoUrl}}" bindtap="previewPoopPhoto" />
+              <text wx:elif="{{record.notePhotoFileId}}" class="record-detail">加载照片失败</text>
+            </view>
+          </view>
+        </view>
+      </view>
+      <view wx:if="{{historyLoading}}" class="history-state">正在加载更早记录</view>
+      <view wx:elif="{{historyLoadFailed}}" class="history-state retry" bindtap="loadMoreHistory">加载失败，点击重试</view>
+      <view wx:elif="{{!hasMoreHistory}}" class="history-state">没有更早记录了</view>
+    </block>
+  </block>
+
+  <van-popup show="{{filterSheetVisible}}" position="bottom" round closeable bind:close="closeRecordFilter">
+    <view class="filter-sheet">
+      <view class="sheet-handle"></view>
+      <view class="filter-sheet-head">
+        <view><text class="filter-sheet-title">筛选记录</text><text class="filter-sheet-subtitle">{{recordFilters.length ? '已选择多个类型' : '显示全部记录'}}</text></view>
+      </view>
+      <view class="filter-sheet-options">
+        <view wx:for="{{recordFilterOptions}}" wx:key="key" class="filter-sheet-option {{item.selected ? 'is-selected' : ''}}" data-key="{{item.key}}" bindtap="toggleRecordFilter"><text>{{item.label}}</text></view>
+      </view>
+      <view class="filter-sheet-actions">
+        <button class="filter-sheet-action filter-sheet-clear-button" bindtap="clearRecordFilters">清空</button>
+        <button class="filter-sheet-action filter-sheet-done" bindtap="closeRecordFilter">完成</button>
+      </view>
+    </view>
+  </van-popup>
+
+  <van-popup show="{{editSheetVisible}}" position="bottom" round closeable bind:close="closeEdit">
+    <view class="sheet-panel">
+      <text class="section-title">编辑记录</text>
+      <view class="row manual-row"><view class="manual-time" data-target="editStart" bindtap="openTimePicker">{{editStartText || '记录时间'}}</view><view wx:if="{{editType === 'sleep' || editType === 'breastFeed'}}" class="manual-time" data-target="editEnd" bindtap="openTimePicker">{{editEndText || '结束时间'}}</view></view>
+      <view wx:if="{{editType === 'bottleFeed'}}" class="manual-fields"><view class="row"><button class="filter {{editFeedType === 'formula' ? 'selected' : ''}}" data-type="formula" bindtap="setEditFeedType">配方奶</button><button class="filter {{editFeedType === 'breastMilk' ? 'selected' : ''}}" data-type="breastMilk" bindtap="setEditFeedType">瓶喂母乳</button></view><view class="amount-control"><text class="amount">{{editAmountMl}}ml</text><van-stepper value="{{editAmountMl}}" min="0" max="300" step="5" bind:change="onEditAmountChange" /></view></view>
+      <view wx:if="{{editType === 'supplement'}}" class="manual-fields"><view class="option-line"><text class="option-label">补剂</text><view class="option-buttons three-options supplement-edit-options"><view class="option-button {{editSupplementType === 'ad' ? 'selected' : ''}}" data-value="ad" bindtap="setEditSupplementType">AD</view><view class="option-button {{editSupplementType === 'd3' ? 'selected' : ''}}" data-value="d3" bindtap="setEditSupplementType">D3</view><view class="option-button {{editSupplementType === 'probiotic' ? 'selected' : ''}}" data-value="probiotic" bindtap="setEditSupplementType">益生菌</view><view class="option-button {{editSupplementType === 'dha' ? 'selected' : ''}}" data-value="dha" bindtap="setEditSupplementType">DHA</view><view class="option-button {{editSupplementType === 'iron' ? 'selected' : ''}}" data-value="iron" bindtap="setEditSupplementType">铁剂</view><view class="option-button {{editSupplementType === 'calcium' ? 'selected' : ''}}" data-value="calcium" bindtap="setEditSupplementType">钙</view></view></view></view>
+      <view wx:if="{{editType === 'weight'}}" class="manual-fields"><view class="amount-control"><input class="note-input minute-input" value="{{editWeightKg}}" type="digit" bindinput="onEditWeightInput" /><text class="unit-label">kg</text></view></view>
+      <view wx:if="{{editType === 'height'}}" class="manual-fields"><view class="amount-control"><input class="note-input minute-input" value="{{editHeightCm}}" type="digit" bindinput="onEditHeightInput" /><text class="unit-label">cm</text></view></view>
+      <view wx:if="{{editType === 'headCircumference'}}" class="manual-fields"><view class="amount-control"><input class="note-input minute-input" value="{{editHeadCircumferenceCm}}" type="digit" bindinput="onEditHeadCircumferenceInput" /><text class="unit-label">cm</text></view></view>
+      <view wx:if="{{editType === 'breastFeed'}}" class="manual-fields"><view class="duration-edit-line"><view class="minute-field"><text class="inline-label">左</text><input class="note-input minute-input" value="{{editBreastLeftMinutes}}" type="number" data-field="editBreastLeftMinutes" bindinput="onEditInput" /><text class="unit-label">分钟</text></view><view class="minute-field"><text class="inline-label">右</text><input class="note-input minute-input" value="{{editBreastRightMinutes}}" type="number" data-field="editBreastRightMinutes" bindinput="onEditInput" /><text class="unit-label">分钟</text></view></view></view>
+      <view wx:if="{{editType === 'diaper'}}" class="manual-fields">
+        <view class="option-line"><text class="option-label">类型</text><view class="option-buttons three-options"><view class="option-button {{editDiaperType === 'pee' ? 'selected' : ''}}" data-type="pee" bindtap="setEditDiaperType">尿尿</view><view class="option-button {{editDiaperType === 'poop' ? 'selected' : ''}}" data-type="poop" bindtap="setEditDiaperType">便便</view><view class="option-button {{editDiaperType === 'both' ? 'selected' : ''}}" data-type="both" bindtap="setEditDiaperType">尿便</view></view></view>
+        <view wx:if="{{editDiaperType === 'pee' || editDiaperType === 'both'}}" class="option-line"><text class="option-label">小便颜色</text><view class="option-buttons four-options"><view wx:for="{{peeColorOptions}}" wx:key="*this" class="option-button {{editPeeColor === item ? 'selected' : ''}}" data-field="editPeeColor" data-value="{{item}}" bindtap="setEditOption">{{item}}</view></view></view>
+        <view wx:if="{{editDiaperType === 'poop' || editDiaperType === 'both'}}" class="option-line"><text class="option-label">大便颜色</text><view class="option-buttons four-options"><view wx:for="{{poopColorOptions}}" wx:key="*this" class="option-button {{editPoopColor === item ? 'selected' : ''}}" data-field="editPoopColor" data-value="{{item}}" bindtap="setEditOption">{{item}}</view></view></view>
+        <view wx:if="{{editDiaperType === 'poop' || editDiaperType === 'both'}}" class="option-line"><text class="option-label">性状</text><view class="option-buttons four-options"><view wx:for="{{poopTextureOptions}}" wx:key="*this" class="option-button {{editPoopTexture === item ? 'selected' : ''}}" data-field="editPoopTexture" data-value="{{item}}" bindtap="setEditOption">{{item}}</view></view></view>
+        <view wx:if="{{editDiaperType === 'poop' || editDiaperType === 'both'}}" class="option-line"><text class="option-label">大便照片</text><view class="edit-poop-photo-row"><image wx:if="{{editPoopPhotoTempPath || editPoopPhotoUrl}}" class="record-photo-preview" src="{{editPoopPhotoTempPath || editPoopPhotoUrl}}" mode="aspectFill" data-url="{{editPoopPhotoTempPath || editPoopPhotoUrl}}" bindtap="previewPoopPhoto" /><text wx:elif="{{editPoopPhotoFileId}}" class="record-detail">加载照片失败</text><button class="filter" loading="{{editPoopPhotoUploading}}" bindtap="chooseEditPoopPhoto">上传/拍照</button><button wx:if="{{editPoopPhotoFileId || editPoopPhotoTempPath}}" class="filter" bindtap="removeEditPoopPhoto">删除</button></view></view>
+      </view>
+      <view class="row manual-row note-row"><input class="note-input wide" value="{{editNote}}" maxlength="{{editType === 'other' ? 200 : 140}}" data-field="editNote" bindinput="onEditInput" placeholder="备注" /></view>
+      <view wx:if="{{editType === 'other'}}" class="option-line">
+        <text class="option-label">照片</text>
+        <view class="edit-note-photo-row {{editNotePhotoUrl || editNotePhotoFileId ? 'has-photo' : ''}}">
+          <image wx:if="{{editNotePhotoUrl}}" class="record-photo-preview" src="{{editNotePhotoUrl}}" mode="aspectFill" data-url="{{editNotePhotoUrl}}" bindtap="previewPoopPhoto" />
+          <text wx:elif="{{editNotePhotoFileId}}" class="record-detail">加载照片失败</text>
+          <view class="option-button {{submittingRecord || editNotePhotoUploading ? 'is-disabled' : ''}}" bindtap="chooseEditNotePhoto">{{editNotePhotoUploading ? '上传中…' : editNotePhotoFileId ? '更换' : editNotePhotoUrl ? '重试上传' : '上传/拍照'}}</view>
+          <view wx:if="{{editNotePhotoUrl || editNotePhotoFileId}}" class="option-button {{submittingRecord || editNotePhotoUploading ? 'is-disabled' : ''}}" bindtap="removeEditNotePhoto">移除</view>
+        </view>
+        <text wx:if="{{editNotePhotoUrl && !editNotePhotoFileId && !editNotePhotoUploading}}" class="record-detail">照片上传失败，请重试或移除</text>
+      </view>
+      <view wx:if="{{editType === 'sleep' && editSleepOngoing}}" class="sheet-actions edit-actions sleep-edit-actions"><button class="filter secondary-action" disabled="{{submittingRecord || editPoopPhotoUploading}}" bindtap="closeEdit">取消</button><button class="filter secondary-action" disabled="{{submittingRecord || editPoopPhotoUploading}}" bindtap="continueSleepEdit">继续计时</button><button class="filter selected primary-action" disabled="{{submittingRecord || editPoopPhotoUploading}}" bindtap="finishSleepEdit">结束并保存</button></view>
+      <view wx:else class="sheet-actions edit-actions"><button class="filter secondary-action" disabled="{{submittingRecord || editPoopPhotoUploading || editNotePhotoUploading}}" bindtap="closeEdit">取消</button><button class="filter selected primary-action" loading="{{submittingRecord}}" disabled="{{submittingRecord || editPoopPhotoUploading || editNotePhotoUploading}}" bindtap="saveEditRecord">保存</button></view>
+    </view>
+  </van-popup>
+
+  <van-popup show="{{timePickerVisible}}" position="bottom" round bind:close="closeTimePicker"><van-datetime-picker type="datetime" value="{{timePickerValue}}" bind:confirm="onTimeConfirm" bind:cancel="closeTimePicker" /></van-popup>
+  <floating-tabbar active="records" bind:add="openQuickRecord" />
+  <quick-record-sheet visible="{{quickRecordVisible}}" baby-space-id="{{currentBabySpaceId}}" home="{{home}}" bind:close="closeQuickRecord" bind:saved="onQuickRecordSaved" bind:accessdenied="onQuickRecordAccessDenied" bind:requirespace="onQuickRecordRequireSpace" />
+</view>

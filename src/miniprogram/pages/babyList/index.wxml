@@ -1,0 +1,109 @@
+<view class="page">
+  <van-toast id="van-toast" />
+  <van-dialog id="van-dialog" />
+
+  <view class="list-header">
+    <text class="title">宝宝列表</text>
+    <button class="create-button" bindtap="goCreateBaby">创建宝宝资料</button>
+  </view>
+
+  <view wx:if="{{loading && babySpaces.length === 0}}" class="placeholder">{{slowLoading ? '加载时间较长，请稍后或重试' : '加载中'}}</view>
+  <view wx:if="{{refreshing && babySpaces.length > 0}}" class="placeholder">正在刷新</view>
+  <view wx:if="{{loadFailed}}" class="placeholder">刷新失败，请重试</view>
+  <button wx:if="{{(slowLoading || loadFailed) && !refreshing}}" class="create-button" bindtap="retryReload">重试</button>
+  <view wx:if="{{loaded && !loadFailed && babySpaces.length === 0}}" class="placeholder">暂无宝宝资料</view>
+
+  <view wx:if="{{babySpaces.length > 0}}" class="baby-card">
+    <view wx:for="{{babySpaces}}" wx:key="id" class="baby-row">
+      <view class="baby-main">
+        <image wx:if="{{item.avatarUrl}}" class="baby-avatar" src="{{item.avatarUrl}}" mode="aspectFill" />
+        <view wx:else class="baby-avatar baby-avatar-fallback">{{item.avatarText}}</view>
+        <view class="baby-info">
+          <text class="baby-name">{{item.name}}</text>
+          <view class="baby-tags">
+            <text class="age-badge">{{item.monthAgeText}}</text>
+          </view>
+          <text class="gestational-age-summary">{{item.gestationalAgeText}}</text>
+        </view>
+      </view>
+      <view class="baby-actions">
+        <button wx:if="{{item.canManage}}" class="row-button" data-id="{{item.id}}" bindtap="openEditBaby">编辑</button>
+        <button wx:if="{{item.active}}" class="row-button current" disabled>当前</button>
+        <button wx:else class="row-button primary" data-id="{{item.id}}" bindtap="setCurrentBaby">设为当前</button>
+      </view>
+    </view>
+  </view>
+
+  <van-popup show="{{editBabyVisible}}" position="bottom" round closeable bind:close="closeEditBaby">
+    <view class="edit-baby-panel">
+      <text class="section-title">编辑宝宝资料</text>
+
+      <view class="avatar-field">
+        <image wx:if="{{editAvatarTempPath || editAvatarUrl}}" class="avatar-preview" src="{{editAvatarTempPath || editAvatarUrl}}" mode="aspectFill" />
+        <view wx:else class="avatar-placeholder">{{editAvatarText}}</view>
+        <van-button round size="small" loading="{{editAvatarUploading}}" bindtap="chooseEditAvatar">上传头像</van-button>
+      </view>
+
+      <view class="field">
+        <text class="label">宝宝昵称</text>
+        <input class="input" value="{{editBabyName}}" data-field="editBabyName" bindinput="onBabyEditInput" placeholder="例如 安安" />
+      </view>
+
+      <view class="field">
+        <text class="label">生日</text>
+        <view class="input picker-value {{editBirthday ? '' : 'placeholder-text'}}" bindtap="openEditBirthdayPicker">
+          {{editBirthday || '请选择宝宝生日'}}
+        </view>
+      </view>
+
+      <view class="field">
+        <text class="label">性别</text>
+        <view class="input picker-value" bindtap="openEditGenderPicker">{{editGenderLabel}}</view>
+      </view>
+
+      <view class="field">
+        <text class="label">出生胎龄</text>
+        <view class="gestational-type-options">
+          <view class="gestational-type-option {{editGestationalAgeType === 'term' ? 'active' : ''}}" data-type="term" bindtap="selectEditGestationalAgeType">足月</view>
+          <view class="gestational-type-option {{editGestationalAgeType === 'preterm' ? 'active' : ''}}" data-type="preterm" bindtap="selectEditGestationalAgeType">早产</view>
+        </view>
+        <view class="input picker-value" bindtap="openEditGestationalAgePicker">{{editGestationalAgeLabel}}</view>
+      </view>
+
+      <view class="edit-actions">
+        <view class="edit-button neutral" bindtap="closeEditBaby">取消</view>
+        <view class="edit-button primary" bindtap="saveBabyEdit">保存</view>
+        <view class="edit-button danger" bindtap="deleteBaby">删除资料</view>
+      </view>
+    </view>
+  </van-popup>
+
+  <van-popup show="{{editBirthdayPickerVisible}}" position="bottom" round bind:close="closeEditBirthdayPicker">
+    <van-datetime-picker
+      type="date"
+      value="{{editBirthdayTimestamp}}"
+      max-date="{{maxBirthdayDate}}"
+      bind:confirm="onEditBirthdayConfirm"
+      bind:cancel="closeEditBirthdayPicker"
+    />
+  </van-popup>
+
+  <van-popup show="{{editGenderPickerVisible}}" position="bottom" round bind:close="closeEditGenderPicker">
+    <van-picker
+      show-toolbar
+      columns="{{genderColumns}}"
+      bind:confirm="onEditGenderConfirm"
+      bind:cancel="closeEditGenderPicker"
+    />
+  </van-popup>
+
+  <van-popup show="{{editGestationalAgePickerVisible}}" position="bottom" round bind:close="closeEditGestationalAgePicker">
+    <van-picker
+      id="edit-gestational-age-picker"
+      show-toolbar
+      columns="{{editGestationalAgeColumns}}"
+      bind:confirm="onEditGestationalAgeConfirm"
+      bind:cancel="closeEditGestationalAgePicker"
+    />
+  </van-popup>
+</view>
