@@ -1,0 +1,13 @@
+{
+  "navigationBarTitleText": "记录",
+  "onReachBottomDistance": 180,
+  "usingComponents": {
+    "floating-tabbar": "../../components/floating-tabbar/index",
+    "quick-record-sheet": "../../components/quick-record-sheet/index",
+    "van-dialog": "@vant/weapp/dialog/index",
+    "van-datetime-picker": "@vant/weapp/datetime-picker/index",
+    "van-popup": "@vant/weapp/popup/index",
+    "van-stepper": "@vant/weapp/stepper/index",
+    "van-toast": "@vant/weapp/toast/index"
+  }
+}

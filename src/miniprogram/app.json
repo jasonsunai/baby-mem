@@ -1,0 +1,36 @@
+{
+  "pages": [
+    "pages/records/index",
+    "pages/charts/index",
+    "pages/mine/index",
+    "pages/vaccine/index",
+    "pages/vaccineAdd/index",
+    "pages/member/index",
+    "pages/about/index",
+    "pages/baby/index",
+    "pages/babyList/index",
+    "pages/onboarding/index",
+    "pages/invite/index",
+    "pages/legal/index"
+  ],
+  "window": {
+    "navigationBarTitleText": "奇宝记",
+    "navigationBarBackgroundColor": "#ffffff",
+    "backgroundColor": "#f7f7f7",
+    "navigationBarTextStyle": "black"
+  },
+  "tabBar": {
+    "color": "#52606d",
+    "selectedColor": "#0f766e",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      { "pagePath": "pages/charts/index", "text": "图表" },
+      { "pagePath": "pages/records/index", "text": "记录" },
+      { "pagePath": "pages/mine/index", "text": "我的" }
+    ]
+  },
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents",
+  "style": "v2"
+}

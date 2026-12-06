@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "成员",
+  "usingComponents": {
+    "van-dialog": "@vant/weapp/dialog/index",
+    "van-picker": "@vant/weapp/picker/index",
+    "van-popup": "@vant/weapp/popup/index",
+    "van-toast": "@vant/weapp/toast/index"
+  }
+}

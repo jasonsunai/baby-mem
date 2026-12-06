@@ -1,0 +1,78 @@
+<view class="page vaccine-page">
+  <van-toast id="van-toast" />
+  <van-dialog id="van-dialog" />
+
+  <view class="vaccine-header">
+    <view>
+      <text class="vaccine-title">疫苗接种</text>
+      <text class="vaccine-subtitle">按月龄记录每一次守护</text>
+    </view>
+    <view class="add-entry {{!babySpaceId ? 'is-disabled' : ''}}" bindtap="goAddPaid">＋ 添加自费</view>
+  </view>
+
+  <view wx:if="{{loading}}" class="placeholder">正在加载接种计划…</view>
+  <view wx:elif="{{loadError}}" class="placeholder">
+    <text>接种计划加载失败</text>
+    <view class="retry-entry" bindtap="retryLoad">重试</view>
+  </view>
+  <view wx:elif="{{!babySpaceId}}" class="placeholder">暂无宝宝资料，请先在“我的”创建宝宝资料。</view>
+  <block wx:else>
+    <view class="filter-bar">
+      <view class="filter-chip {{filters.completed ? 'is-selected' : ''}}" data-filter="completed" bindtap="toggleFilter">已接种</view>
+      <view class="filter-chip {{filters.pending ? 'is-selected' : ''}}" data-filter="pending" bindtap="toggleFilter">未接种</view>
+      <view class="filter-chip {{filters.paid ? 'is-selected' : ''}}" data-filter="paid" bindtap="toggleFilter">自费</view>
+      <view class="filter-chip {{filters.free ? 'is-selected' : ''}}" data-filter="free" bindtap="toggleFilter">免费</view>
+    </view>
+    <view wx:if="{{!groups.length}}" class="filter-empty soft-card">暂无符合筛选条件的疫苗</view>
+    <view class="timeline">
+      <view wx:for="{{groups}}" wx:for-item="group" wx:key="key" class="timeline-group">
+        <view class="timeline-heading">
+          <view class="timeline-dot"></view>
+          <text class="timeline-age">{{group.label}}</text>
+          <text class="timeline-date">{{group.date}}</text>
+        </view>
+        <view class="month-card soft-card">
+          <view wx:for="{{group.items}}" wx:for-item="vaccine" wx:key="id" class="vaccine-row">
+            <view class="vaccine-content" data-id="{{vaccine.id}}" bindtap="openEditor">
+              <view class="vaccine-name-line">
+                <text class="vaccine-name">{{vaccine.name}}</text>
+                <text class="vaccine-dose">第{{vaccine.dose}}/{{vaccine.totalDoses}}针</text>
+                <text class="fee-chip {{vaccine.paid ? 'is-paid' : ''}}">{{vaccine.paid ? '自费' : '免费'}}</text>
+                <text class="vaccine-price">{{vaccine.paid ? (vaccine.price ? '¥' + vaccine.price : '价格待填写') : '¥0'}}</text>
+              </view>
+              <text class="vaccine-detail">接种时间 · {{vaccine.date || '待设置'}}</text>
+              <text class="vaccine-detail vaccine-note">备注 · {{vaccine.note || '暂无备注'}}</text>
+            </view>
+            <view class="vaccine-check-area" data-id="{{vaccine.id}}" catchtap="toggleCompleted">
+              <view class="vaccine-check {{vaccine.completed ? 'is-checked' : ''}}">{{vaccine.completed ? '✓' : ''}}</view>
+              <text class="check-label">{{vaccine.completed ? '已接种' : '未接种'}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+    <text class="timeline-footer">疫苗接种计划仅供参考，请与接种门诊核对</text>
+  </block>
+
+  <van-popup show="{{editorVisible}}" position="bottom" round bind:close="closeEditor">
+    <view class="editor-panel">
+      <view class="editor-heading">
+        <view>
+          <text class="editor-title">{{editorConfirming ? '确认接种信息' : '疫苗属性'}}</text>
+          <text class="editor-caption">{{editorConfirming ? '核对后保存，即标记为已接种' : '编辑本次疫苗接种记录'}}</text>
+        </view>
+        <view class="editor-close" bindtap="closeEditor">×</view>
+      </view>
+      <scroll-view scroll-y class="editor-scroll">
+        <view class="editor-field"><text class="editor-label">疫苗名称</text><input class="editor-input" value="{{editorName}}" data-field="editorName" bindinput="onEditorInput" placeholder="请输入疫苗名称" /></view>
+        <view class="editor-field"><text class="editor-label">接种针次</text><view class="dose-input-row"><input class="editor-input dose-input" type="number" value="{{editorDose}}" data-field="editorDose" bindinput="onEditorInput" /><text class="dose-divider">/</text><input class="editor-input dose-input" type="number" value="{{editorTotalDoses}}" data-field="editorTotalDoses" bindinput="onEditorInput" /><text class="dose-unit">针</text></view></view>
+        <view class="editor-field"><text class="editor-label">费用类型</text><view class="editor-options"><view class="editor-option {{!editorPaid ? 'is-selected' : ''}}" data-paid="false" bindtap="selectFee">免费</view><view class="editor-option {{editorPaid ? 'is-selected' : ''}}" data-paid="true" bindtap="selectFee">自费</view></view></view>
+        <view wx:if="{{editorPaid}}" class="editor-field"><text class="editor-label">价格（元）</text><input class="editor-input" type="digit" value="{{editorPrice}}" data-field="editorPrice" bindinput="onEditorInput" placeholder="按实际价格填写" /></view>
+        <view class="editor-field"><text class="editor-label">接种时间</text><picker mode="date" value="{{editorDate}}" bindchange="onEditorDateChange"><view class="editor-input editor-picker">{{editorDate || '请选择日期'}}<text class="picker-arrow">›</text></view></picker><text class="editor-age">对应月龄 · {{editorAgeLabel}}</text></view>
+        <view class="editor-field"><text class="editor-label">备注</text><textarea class="editor-textarea" value="{{editorNote}}" data-field="editorNote" bindinput="onEditorInput" placeholder="可记录接种地点、品牌等" maxlength="200" /></view>
+        <view class="editor-field"><text class="editor-label">接种状态</text><view class="editor-options"><view class="editor-option {{!editorCompleted ? 'is-selected' : ''}}" data-completed="false" bindtap="selectStatus">未接种</view><view class="editor-option {{editorCompleted ? 'is-selected' : ''}}" data-completed="true" bindtap="selectStatus">已接种</view></view></view>
+      </scroll-view>
+      <view class="editor-actions"><view class="editor-action is-delete" bindtap="deleteEditor">删除</view><view class="editor-action is-save" bindtap="saveEditor">保存</view><view class="editor-action is-cancel" bindtap="closeEditor">取消</view></view>
+    </view>
+  </van-popup>
+</view>

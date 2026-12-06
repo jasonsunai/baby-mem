@@ -1,0 +1,11 @@
+{
+  "name": "baby-mem",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@vant/weapp": "^1.11.7"
+  }
+}

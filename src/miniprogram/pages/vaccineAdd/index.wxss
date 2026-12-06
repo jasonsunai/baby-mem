@@ -1,0 +1,22 @@
+@import "../mine/index.wxss";
+
+.add-page { padding-bottom: 70rpx; }
+.add-header { padding: 8rpx 0 18rpx; }
+.add-title { display: block; color: #111827; font-size: 38rpx; font-weight: 800; }
+.add-subtitle { display: block; margin-top: 10rpx; color: #667085; font-size: 23rpx; line-height: 1.5; }
+.retry-entry { margin-top: 12rpx; color: #2f8fe1; font-weight: 800; }
+.add-notice { padding: 22rpx 24rpx; border-radius: 24rpx; color: #667085; font-size: 22rpx; line-height: 1.6; }
+.add-group { margin-top: 30rpx; }
+.add-group-heading { display: flex; align-items: baseline; gap: 15rpx; flex-wrap: wrap; padding: 0 6rpx; }
+.add-group-age { color: #111827; font-size: 29rpx; font-weight: 800; }
+.add-group-date { color: #7b8794; font-size: 22rpx; }
+.add-list { margin-top: 13rpx; overflow: hidden; border-radius: 25rpx; }
+.add-row { display: grid; grid-template-columns: minmax(0, 1fr) 116rpx; align-items: center; gap: 14rpx; min-height: 108rpx; padding: 18rpx 20rpx; border-top: 1rpx solid #edf3f7; }
+.add-row:first-child { border-top: 0; }
+.add-info { min-width: 0; }
+.add-name { display: block; color: #1f2933; font-size: 26rpx; font-weight: 800; line-height: 1.4; word-break: break-all; }
+.add-detail { display: block; margin-top: 9rpx; color: #7b8794; font-size: 21rpx; line-height: 1.4; }
+.add-note { display: block; margin-top: 7rpx; color: #8b97a3; font-size: 21rpx; line-height: 1.4; }
+.add-button { display: flex; width: 116rpx; height: 62rpx; box-sizing: border-box; align-items: center; justify-content: center; border-radius: 18rpx; background: #4ba3e3; color: #fff; font-size: 22rpx; font-weight: 800; }
+.add-button.is-added { border: 1rpx solid #dbeaf5; background: #f3f8fc; color: #7b8794; }
+.add-footer { display: block; margin-top: 30rpx; padding: 0 6rpx; color: #7b8794; font-size: 21rpx; line-height: 1.6; }

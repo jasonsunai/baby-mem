@@ -1,0 +1,88 @@
+<view class="page">
+  <van-toast id="van-toast" />
+  <van-dialog id="van-dialog" />
+  <view class="mine-header"><text class="title">成员</text></view>
+  <view wx:if="{{loading && !loaded}}" class="placeholder">{{slowLoading ? '加载时间较长，请稍后或重试' : '加载中'}}</view>
+  <view wx:if="{{refreshing}}" class="placeholder">正在刷新</view>
+  <view wx:if="{{loadFailed}}" class="placeholder">成员信息刷新失败，请重试</view>
+  <button wx:if="{{(slowLoading || loadFailed) && !refreshing}}" class="invite-card-action invite-button" bindtap="retryReload">重试</button>
+  <view wx:if="{{loaded && !babySpaceId}}" class="placeholder">暂无宝宝资料</view>
+  <block wx:if="{{babySpaceId && hasOverview}}">
+  <view class="section soft-card mine-card">
+    <text class="section-title">邀请</text>
+    <text class="hint">只有管理员可以邀请成员。被批准的成员可以查看当前宝宝数据。</text>
+    <view class="invite-row">
+      <view class="invite-code-block">
+        <text class="invite-code">邀请码：{{inviteToken || '待创建'}}</text>
+      </view>
+      <button wx:if="{{canManageCurrentBaby}}" class="invite-card-action invite-button" bindtap="createInvite">邀请家人</button>
+    </view>
+    <view wx:if="{{invitePath}}" class="mine-actions secondary-actions">
+      <button class="invite-card-action invite-action share-action" open-type="share">微信分享</button>
+      <view wx:if="{{canManageCurrentBaby}}" class="invite-card-action invite-action revoke-action" bindtap="revokeCurrentInvite">撤销邀请</view>
+    </view>
+  </view>
+
+  <view wx:if="{{canManageCurrentBaby}}" class="section soft-card mine-card">
+    <text class="section-title">申请列表</text>
+    <view wx:if="{{loaded && requests.length === 0}}" class="placeholder">暂无申请</view>
+    <view wx:for="{{requests}}" wx:key="_id" class="request-row">
+      <image wx:if="{{item.avatarUrl}}" class="member-avatar member-avatar-image" src="{{item.avatarUrl}}" mode="aspectFill" data-kind="request" data-id="{{item._id}}" binderror="onMemberAvatarError" />
+      <view wx:else class="member-avatar member-avatar-fallback">{{item.avatarText}}</view>
+      <text class="request-name">{{item.displayName}}</text>
+      <text class="request-identity">{{item.relationLabel}}</text>
+      <text class="request-time">{{item.requestedAtText}}</text>
+      <view class="request-action approve-action" data-id="{{item._id}}" bindtap="approve">批准</view>
+      <view class="request-action reject-action" data-id="{{item._id}}" bindtap="reject">拒绝</view>
+    </view>
+  </view>
+
+  <view class="section soft-card mine-card">
+    <text class="section-title">成员</text>
+    <text class="hint">以下成员可查看当前宝宝数据；管理员可管理成员、邀请和宝宝资料。</text>
+    <view wx:for="{{displayMembers}}" wx:key="_id" class="member-row mine-list-row">
+      <image wx:if="{{item.avatarUrl}}" class="member-avatar member-avatar-image" src="{{item.avatarUrl}}" mode="aspectFill" data-kind="member" data-id="{{item._id}}" binderror="onMemberAvatarError" />
+      <view wx:else class="member-avatar">{{item.avatarText}}</view>
+      <view class="member-info">
+        <text class="member-name">{{item.displayName}}{{item.isCurrentUser ? '（我）' : ''}}</text>
+        <view class="member-tags">
+          <text class="member-tag identity-chip">{{item.relationLabel}}</text>
+          <text wx:if="{{item.role === 'admin'}}" class="member-tag role-chip">管理员</text>
+          <text wx:else class="member-tag role-chip member-chip">成员</text>
+          <text class="member-tag status-chip">{{item.statusLabel}}</text>
+        </view>
+      </view>
+      <view class="member-row-actions">
+        <view wx:if="{{canManageCurrentBaby}}" class="row-manage member-manage-button" data-id="{{item._id}}" bindtap="openMemberManage">编辑</view>
+        <view wx:else class="row-manage member-manage-button is-disabled">编辑</view>
+      </view>
+    </view>
+  </view>
+
+  </block>
+  <van-popup show="{{memberManageVisible}}" position="bottom" round closeable bind:close="closeMemberManage">
+    <view wx:if="{{selectedMember && canManageCurrentBaby}}" class="member-manage-panel">
+      <text class="section-title">成员管理</text>
+
+      <text class="member-manage-title">{{selectedMember.displayName}} · 身份：{{selectedMember.relationLabel}}</text>
+      <view class="manage-field">
+        <text class="manage-label">身份</text>
+        <view class="relation-picker" bindtap="openRelationPicker">{{selectedMember.relationLabel}}</view>
+      </view>
+      <view class="member-actions member-manage-actions">
+        <button class="small {{selectedMember.role === 'admin' ? 'is-disabled' : ''}}" disabled="{{selectedMember.role === 'admin'}}" data-id="{{selectedMember._id}}" bindtap="makeAdmin">设为管理员</button>
+        <button class="small {{selectedMember.role === 'member' ? 'is-disabled' : ''}}" disabled="{{selectedMember.role === 'member'}}" data-id="{{selectedMember._id}}" bindtap="makeMember">设为成员</button>
+        <button class="danger" data-id="{{selectedMember._id}}" bindtap="remove">移除</button>
+      </view>
+    </view>
+  </van-popup>
+
+  <van-popup show="{{relationPickerVisible}}" position="bottom" round bind:close="closeRelationPicker">
+    <van-picker
+      show-toolbar
+      columns="{{relationColumns}}"
+      bind:confirm="onRelationConfirm"
+      bind:cancel="closeRelationPicker"
+    />
+  </van-popup>
+</view>

@@ -1,0 +1,124 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 28rpx;
+  margin-top: 32rpx;
+  padding: 32rpx;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+}
+
+.avatar-field {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.avatar-preview,
+.avatar-placeholder {
+  width: 112rpx;
+  height: 112rpx;
+  border-radius: 50%;
+}
+
+.avatar-placeholder {
+  background: var(--app-primary-soft);
+  color: var(--app-primary);
+  font-size: 26rpx;
+  line-height: 112rpx;
+  text-align: center;
+}
+
+.label {
+  color: #3e4c59;
+  font-size: 26rpx;
+  font-weight: 600;
+}
+
+.input {
+  min-height: 88rpx;
+  box-sizing: border-box;
+  padding: 0 24rpx;
+  border: 1rpx solid var(--app-border);
+  border-radius: var(--app-radius);
+  background: #ffffff;
+  color: var(--app-text);
+  font-size: 30rpx;
+}
+
+.picker-value {
+  line-height: 88rpx;
+}
+
+.gestational-type-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12rpx;
+}
+
+.gestational-type-option {
+  height: 64rpx;
+  border: 1rpx solid var(--app-border);
+  border-radius: 999rpx;
+  background: #ffffff;
+  color: #52606d;
+  font-size: 26rpx;
+  font-weight: 700;
+  line-height: 64rpx;
+  text-align: center;
+}
+
+.gestational-type-option.active {
+  border-color: var(--app-primary);
+  background: var(--app-primary-soft);
+  color: var(--app-primary);
+}
+
+.placeholder-text {
+  color: #9aa5b1;
+}
+
+.legal-consent-row {
+  display: grid;
+  grid-template-columns: 36rpx minmax(0, 1fr);
+  align-items: start;
+  gap: 14rpx;
+  color: #52606d;
+  font-size: 24rpx;
+  line-height: 1.5;
+}
+
+.legal-checkbox {
+  display: flex;
+  width: 32rpx;
+  height: 32rpx;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: center;
+  margin-top: 2rpx;
+  border: 2rpx solid #b8c6d5;
+  border-radius: 8rpx;
+  background: #ffffff;
+  color: #ffffff;
+  font-size: 22rpx;
+  font-weight: 800;
+  line-height: 32rpx;
+}
+
+.legal-checkbox.checked {
+  border-color: #4ba3e3;
+  background: #4ba3e3;
+}
+
+.legal-consent-text {
+  min-width: 0;
+}
+
+.legal-link {
+  color: #2f8fe1;
+  font-weight: 800;
+}

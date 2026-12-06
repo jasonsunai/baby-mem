@@ -1,0 +1,12 @@
+{
+  "navigationBarTitleText": "我的",
+  "usingComponents": {
+    "floating-tabbar": "../../components/floating-tabbar/index",
+    "van-button": "@vant/weapp/button/index",
+    "van-datetime-picker": "@vant/weapp/datetime-picker/index",
+    "van-dialog": "@vant/weapp/dialog/index",
+    "van-picker": "@vant/weapp/picker/index",
+    "van-popup": "@vant/weapp/popup/index",
+    "van-toast": "@vant/weapp/toast/index"
+  }
+}

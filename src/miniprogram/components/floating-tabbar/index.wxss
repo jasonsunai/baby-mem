@@ -1,0 +1,78 @@
+.floating-tabbar {
+  position: fixed;
+  right: 48rpx;
+  bottom: calc(env(safe-area-inset-bottom) + 32rpx);
+  left: 48rpx;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  height: 112rpx;
+  box-sizing: border-box;
+  padding: 10rpx;
+  border: 1rpx solid rgba(219, 234, 245, 0.9);
+  border-radius: 999rpx;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 18rpx 44rpx rgba(31, 41, 51, 0.12);
+}
+
+.tabbar-item,
+.tabbar-add {
+  display: flex;
+  min-width: 0;
+  height: 92rpx;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  flex-direction: column;
+  flex: 1 1 0;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 999rpx;
+  background: transparent;
+  color: #111827;
+  font-size: 22rpx;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.tabbar-item::after,
+.tabbar-add::after {
+  border: 0;
+}
+
+.tabbar-item.active,
+.tabbar-add.active {
+  background: #e8f4ff;
+  box-shadow: 0 10rpx 26rpx rgba(47, 143, 225, 0.18);
+  color: #2f8fe1;
+}
+
+.tabbar-icon {
+  height: 44rpx;
+  font-size: 36rpx;
+  line-height: 44rpx;
+}
+
+.tabbar-add {
+  flex-grow: 1.12;
+  color: #111827;
+}
+
+.tabbar-add-icon {
+  display: flex;
+  width: 58rpx;
+  height: 58rpx;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #4ba3e3;
+  color: #ffffff;
+  font-size: 42rpx;
+  font-weight: 700;
+  line-height: 58rpx;
+}
+
+.tabbar-text {
+  margin-top: 4rpx;
+}

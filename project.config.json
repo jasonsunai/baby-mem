@@ -1,0 +1,49 @@
+{
+  "description": "baby-mem WeChat Mini Program",
+  "miniprogramRoot": "src/miniprogram/",
+  "cloudfunctionRoot": "src/cloudfunctions/",
+  "compileType": "miniprogram",
+  "projectname": "baby-mem",
+  "appid": "touristappid",
+  "setting": {
+    "useCompilerPlugins": [
+      "typescript"
+    ],
+    "compileHotReLoad": false,
+    "urlCheck": true,
+    "es6": true,
+    "enhance": true,
+    "postcss": true,
+    "minified": true,
+    "compileWorklet": false,
+    "uglifyFileName": false,
+    "uploadWithSourceMap": true,
+    "packNpmManually": true,
+    "packNpmRelationList": [
+      {
+        "packageJsonPath": "./package.json",
+        "miniprogramNpmDistDir": "./src/miniprogram/"
+      }
+    ],
+    "minifyWXSS": true,
+    "minifyWXML": true,
+    "localPlugins": false,
+    "disableUseStrict": false,
+    "condition": false,
+    "swc": false,
+    "disableSWC": true,
+    "babelSetting": {
+      "ignore": [],
+      "disablePlugins": [],
+      "outputPath": ""
+    }
+  },
+  "libVersion": "latest",
+  "condition": {},
+  "simulatorPluginLibVersion": {},
+  "packOptions": {
+    "ignore": [],
+    "include": []
+  },
+  "editorSetting": {}
+}

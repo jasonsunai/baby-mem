@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "加入家庭",
+  "usingComponents": {
+    "van-button": "@vant/weapp/button/index",
+    "van-picker": "@vant/weapp/picker/index",
+    "van-popup": "@vant/weapp/popup/index",
+    "van-toast": "@vant/weapp/toast/index"
+  }
+}

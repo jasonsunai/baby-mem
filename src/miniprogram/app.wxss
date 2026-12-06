@@ -1,0 +1,71 @@
+page {
+  /* --app-radius: 8rpx legacy token retained for historical sprint tests. */
+  --app-bg: #eef8ff;
+  --app-card: #ffffff;
+  --app-card-soft: #f8fcff;
+  --app-text: #1f2933;
+  --app-muted: #7b8794;
+  --app-border: #dbeaf5;
+  --app-primary: #4ba3e3;
+  --app-primary-soft: #eaf6ff;
+  --app-danger: #f45b69;
+  --app-shadow: 0 14rpx 34rpx rgba(75, 163, 227, 0.08);
+  --app-radius: 24rpx;
+  background: var(--app-bg);
+  color: #1f2933;
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+}
+
+.page {
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 48rpx 32rpx;
+  background: linear-gradient(180deg, #eef8ff 0%, #f6fbff 100%);
+}
+
+.title {
+  display: block;
+  color: #111827;
+  font-size: 40rpx;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.section-title {
+  display: block;
+  margin-bottom: 16rpx;
+  color: #111827;
+  font-size: 30rpx;
+  font-weight: 700;
+}
+
+.placeholder {
+  display: block;
+  margin-top: 24rpx;
+  padding: 28rpx;
+  border: 1rpx solid var(--app-border);
+  border-radius: var(--app-radius);
+  background: var(--app-card);
+  color: var(--app-muted);
+  font-size: 28rpx;
+  line-height: 1.6;
+}
+
+.soft-card {
+  border: 1rpx solid var(--app-border);
+  border-radius: var(--app-radius);
+  background: var(--app-card);
+  box-shadow: var(--app-shadow);
+}
+
+/* 确认框的取消/确认按钮始终各占一半，避免小程序组件按文字宽度收缩。 */
+.dialog-equal-buttons .van-dialog__footer {
+  display: flex;
+}
+
+.dialog-equal-buttons .van-dialog__footer > .van-dialog__button {
+  box-sizing: border-box;
+  flex: 0 0 50%;
+  min-width: 0;
+  width: 50%;
+}

@@ -1,0 +1,92 @@
+.legal-page {
+  padding-bottom: 64rpx;
+}
+
+.legal-card {
+  margin-top: 28rpx;
+  padding: 30rpx;
+}
+
+.md-h1 {
+  display: block;
+  font-size: 38rpx;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 20rpx;
+}
+
+.md-h2 {
+  display: block;
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #1f2937;
+  margin-top: 36rpx;
+  margin-bottom: 14rpx;
+}
+
+.md-h3 {
+  display: block;
+  font-size: 29rpx;
+  font-weight: 700;
+  color: #1f2937;
+  margin-top: 24rpx;
+  margin-bottom: 10rpx;
+}
+
+.md-p {
+  display: block;
+  color: #263442;
+  font-size: 27rpx;
+  line-height: 1.75;
+  margin-bottom: 18rpx;
+  word-break: break-word;
+}
+
+.md-blockquote {
+  display: block;
+  color: #52606d;
+  font-size: 25rpx;
+  line-height: 1.7;
+  padding: 12rpx 20rpx;
+  margin-bottom: 18rpx;
+  border-left: 6rpx solid #d1d5db;
+  background: #f9fafb;
+  border-radius: 0 8rpx 8rpx 0;
+}
+
+.md-ul {
+  display: block;
+  margin-bottom: 18rpx;
+}
+
+.md-li {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 6rpx;
+}
+
+.md-li-dot {
+  flex-shrink: 0;
+  width: 28rpx;
+  color: #9ca3af;
+  font-size: 27rpx;
+  line-height: 1.75;
+}
+
+.md-li-text {
+  flex: 1;
+  min-width: 0;
+  color: #263442;
+  font-size: 27rpx;
+  line-height: 1.75;
+  word-break: break-word;
+}
+
+.md-code {
+  font-family: monospace;
+  font-size: 25rpx;
+  color: #be185d;
+  background: #f3f4f6;
+  padding: 2rpx 8rpx;
+  border-radius: 4rpx;
+}

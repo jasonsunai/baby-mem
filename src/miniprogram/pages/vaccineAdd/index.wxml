@@ -1,0 +1,23 @@
+<view class="page add-page">
+  <van-toast id="van-toast" />
+  <view class="add-header">
+    <text class="add-title">添加自费疫苗</text>
+    <text class="add-subtitle">按月龄选择，添加后会出现在{{babyName || '宝宝'}}的接种计划中</text>
+  </view>
+  <view wx:if="{{loading}}" class="placeholder">正在加载自费疫苗…</view>
+  <view wx:elif="{{loadError}}" class="placeholder"><text>自费疫苗列表加载失败</text><view class="retry-entry" bindtap="retryLoad">重试</view></view>
+  <view wx:elif="{{!babySpaceId}}" class="placeholder">暂无宝宝资料，请先在“我的”创建宝宝资料。</view>
+  <block wx:else>
+    <view class="add-notice soft-card">疫苗接种计划仅供参考，请与接种门诊核对</view>
+    <view wx:for="{{groups}}" wx:for-item="group" wx:key="ageMonths" class="add-group">
+      <view class="add-group-heading"><text class="add-group-age">{{group.label}}</text><text class="add-group-date">{{group.date}}</text></view>
+      <view class="add-list soft-card">
+        <view wx:for="{{group.items}}" wx:for-item="vaccine" wx:key="id" class="add-row">
+          <view class="add-info"><text class="add-name">{{vaccine.name}}</text><text class="add-detail">第{{vaccine.dose}}/{{vaccine.totalDoses}}针 · 自费 · 价格待填写</text><text wx:if="{{vaccine.note}}" class="add-note">{{vaccine.note}}</text></view>
+          <view class="add-button {{vaccine.added ? 'is-added' : ''}}" data-id="{{vaccine.id}}" bindtap="addVaccine">{{vaccine.added ? '已添加' : '添加'}}</view>
+        </view>
+      </view>
+    </view>
+    <text class="add-footer">添加后点击计划中的疫苗，可修改价格、日期、备注与接种状态。流感疫苗首次两剂后按接种季节每年安排，后续总剂数不固定。</text>
+  </block>
+</view>

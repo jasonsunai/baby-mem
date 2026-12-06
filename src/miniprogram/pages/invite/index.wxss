@@ -1,0 +1,59 @@
+.apply-button {
+  width: 100%;
+  margin-top: 40rpx;
+}
+
+.relation-field {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 32rpx;
+  padding: 24rpx;
+  border: 1rpx solid var(--app-border);
+  border-radius: var(--app-radius);
+  background: #ffffff;
+  color: var(--app-text);
+  font-size: 28rpx;
+}
+
+.legal-consent-row {
+  display: grid;
+  grid-template-columns: 36rpx minmax(0, 1fr);
+  align-items: start;
+  gap: 14rpx;
+  margin-top: 28rpx;
+  color: #52606d;
+  font-size: 24rpx;
+  line-height: 1.5;
+}
+
+.legal-checkbox {
+  display: flex;
+  width: 32rpx;
+  height: 32rpx;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: center;
+  margin-top: 2rpx;
+  border: 2rpx solid #b8c6d5;
+  border-radius: 8rpx;
+  background: #ffffff;
+  color: #ffffff;
+  font-size: 22rpx;
+  font-weight: 800;
+  line-height: 32rpx;
+}
+
+.legal-checkbox.checked {
+  border-color: #4ba3e3;
+  background: #4ba3e3;
+}
+
+.legal-consent-text {
+  min-width: 0;
+}
+
+.legal-link {
+  color: #2f8fe1;
+  font-weight: 800;
+}

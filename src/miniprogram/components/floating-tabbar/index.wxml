@@ -1,0 +1,14 @@
+<view class="floating-tabbar">
+  <button class="tabbar-item {{active === 'charts' ? 'active' : ''}}" bindtap="goCharts">
+    <text class="tabbar-icon">▮▮▮</text>
+    <text class="tabbar-text">图表</text>
+  </button>
+  <button class="tabbar-add {{active === 'records' ? 'active' : ''}}" bindtap="handleCenter">
+    <text class="tabbar-add-icon">＋</text>
+    <text class="tabbar-text">{{active === 'records' ? '添加' : '记录'}}</text>
+  </button>
+  <button class="tabbar-item {{active === 'mine' ? 'active' : ''}}" bindtap="goMine">
+    <text class="tabbar-icon">●</text>
+    <text class="tabbar-text">我的</text>
+  </button>
+</view>

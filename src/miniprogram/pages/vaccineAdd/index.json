@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "添加自费疫苗",
+  "usingComponents": {
+    "van-toast": "@vant/weapp/toast/index"
+  }
+}

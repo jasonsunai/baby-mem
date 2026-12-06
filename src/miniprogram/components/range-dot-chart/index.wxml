@@ -1,0 +1,6 @@
+<canvas
+  class="chart-canvas"
+  type="2d"
+  aria-label="{{ariaLabel}}"
+  role="img"
+></canvas>
